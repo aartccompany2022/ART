@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>نظام إدارة الأرشيف والمناطق الصناعية والموظفين</title>
+  <title>نظام إدارة الأرشيف والمناطق الصناعية</title>
   <style>
     :root {
       --primary: #1e3a8a;
@@ -15,15 +15,23 @@
       --danger: #dc2626;
       --danger-bg: #fef2f2;
       --success: #16a34a;
-      --success-bg: #f0fdf4;
       --warning: #d97706;
     }
     * { box-sizing: border-box; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; }
     body { background: var(--bg); margin: 0; padding: 0; color: var(--text); }
-    
-    .header { background: linear-gradient(135deg, #0f172a 0%, #1e3a8a 100%); color: white; padding: 25px 20px; text-align: center; box-shadow: 0 4px 12px rgba(0,0,0,0.1); }
+
+    .login-overlay { position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: linear-gradient(135deg, #0f172a 0%, #1e3a8a 100%); display: flex; justify-content: center; align-items: center; padding: 20px; z-index: 9999; }
+    .login-box { background: #fff; padding: 35px 30px; border-radius: 20px; width: 100%; max-width: 400px; box-shadow: 0 20px 25px -5px rgba(0,0,0,0.3); text-align: center; }
+    .login-box h2 { margin: 0 0 8px; color: var(--primary); font-size: 22px; }
+    .login-box p { margin: 0 0 25px; color: var(--muted); font-size: 13.5px; }
+    .login-error { background: var(--danger-bg); color: var(--danger); padding: 10px; border-radius: 8px; font-size: 13px; margin-bottom: 15px; display: none; border: 1px solid #fecaca; }
+
+    .header { background: linear-gradient(135deg, #0f172a 0%, #1e3a8a 100%); color: white; padding: 25px 20px 35px; position: relative; text-align: center; box-shadow: 0 4px 12px rgba(0,0,0,0.1); }
     .header h1 { margin: 0; font-size: 24px; letter-spacing: 0.5px; }
     .header p { margin: 5px 0 0; font-size: 13px; color: #cbd5e1; }
+    .user-bar { display: flex; justify-content: center; align-items: center; gap: 12px; margin-top: 12px; }
+    .role-badge { background: rgba(255,255,255,0.15); padding: 4px 12px; border-radius: 20px; font-size: 12px; font-weight: bold; }
+    .logout-btn { background: #dc2626; color: white; border: none; padding: 5px 14px; border-radius: 20px; font-size: 12px; font-weight: bold; cursor: pointer; }
 
     .container { max-width: 1200px; margin: -20px auto 30px; padding: 0 15px; }
 
@@ -101,208 +109,221 @@
 </head>
 <body>
 
-<div class="header">
-  <h1>🏢 نظام إدارة الأرشيف والمناطق الصناعية</h1>
-  <p>متابعة حركة الملفات، الإجراءات المطلوبة والتراكمية، وتقارير الموظفين والمناطق</p>
-</div>
-
-<div class="container">
-  <!-- الإحصائيات السريعة -->
-  <div class="stats-grid">
-    <div class="stat-card">
-      <div class="stat-label">📁 إجمالي القطع بالأرشيف</div>
-      <div class="stat-num" id="statTotal">0</div>
-    </div>
-    <div class="stat-card active-s">
-      <div class="stat-label">⚡ ملفات جاري العمل بها</div>
-      <div class="stat-num" style="color:#2563eb;" id="statActive">0</div>
-    </div>
-    <div class="stat-card stopped-s">
-      <div class="stat-label">⚠️ ملفات متوقفة</div>
-      <div class="stat-num" style="color:#dc2626;" id="statStopped">0</div>
-    </div>
-    <div class="stat-card done-s">
-      <div class="stat-label">✅ ملفات منتهية</div>
-      <div class="stat-num" style="color:#16a34a;" id="statDone">0</div>
-    </div>
-  </div>
-
-  <!-- التبويبات -->
-  <div class="nav-tabs">
-    <button class="tab-btn active" onclick="switchTab('plots', this)">📊 متابعة القطع</button>
-    <button class="tab-btn" onclick="switchTab('employees', this)">👥 متابعة الموظفين</button>
-    <button class="tab-btn" onclick="switchTab('zones', this)">🏭 المناطق الصناعية</button>
-    <button class="tab-btn" onclick="switchTab('reports', this)">📈 تقارير و Excel</button>
-    <button class="tab-btn" onclick="switchTab('daily', this)">📝 تقرير يومي</button>
-    <button class="tab-btn" onclick="switchTab('add', this)">➕ إضافة قطعة</button>
-  </div>
-
-  <!-- 1. متابعة القطع -->
-  <div id="tab-plots" class="section active">
-    <div class="filter-bar">
-      <input type="text" id="searchInput" placeholder="🔍 ابحث برقم القطعة، الموظف، أو الإجراء..." onkeyup="renderPlots()">
-      <select id="zoneFilter" onchange="renderPlots()">
-        <option value="all">كل المناطق الصناعية</option>
-      </select>
-      <select id="statusFilter" onchange="renderPlots()">
-        <option value="all">كل الحالات</option>
-        <option value="جاري">جاري العمل</option>
-        <option value="متوقف">متوقف فقط</option>
-        <option value="منتهي">منتهي</option>
-      </select>
-    </div>
-    <div id="plotsList" class="plots-grid">
-      <div style="grid-column:1/-1; text-align:center; padding:30px;">جاري تحميل بيانات الأرشيف...</div>
-    </div>
-  </div>
-
-  <!-- 2. بند متابعة الموظفين ومهامهم -->
-  <div id="tab-employees" class="section">
-    <div class="filter-bar" style="grid-template-columns: 2fr 1fr;">
-      <select id="empFilterSelect" onchange="renderEmployeesView()">
-        <option value="all">👥 عرض جميع الموظفين ومهامهم</option>
-      </select>
-      <button onclick="exportEmployeesExcel()" class="btn btn-success">📥 تصدير تقرير الموظفين (Excel)</button>
-    </div>
-    <div id="employeesContainer"></div>
-  </div>
-
-  <!-- 3. تجميع الملفات بالمناطق الصناعية -->
-  <div id="tab-zones" class="section">
-    <div id="zonesContainer"></div>
-  </div>
-
-  <!-- 4. تقارير وتصدير Excel -->
-  <div id="tab-reports" class="section">
-    <div class="form-card" style="max-width: 100%;">
-      <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; margin-bottom:20px;">
-        <h3 style="margin:0;">📑 التقرير الإحصائي لحالة الملفات حسب المنطقة الصناعية</h3>
-        <div style="display:flex; gap:10px;">
-          <button onclick="exportToExcel()" class="btn btn-success" style="width:auto; padding:10px 18px;">📥 تصدير التقرير الشامل (Excel)</button>
-          <button onclick="window.print()" class="btn btn-primary" style="width:auto; padding:10px 18px;">🖨️ طباعة</button>
-        </div>
+<div class="login-overlay" id="loginScreen">
+  <div class="login-box">
+    <div style="font-size: 40px; margin-bottom: 10px;">🔐</div>
+    <h2>تسجيل الدخول للنظام</h2>
+    <p>نظام إدارة الأرشيف والمناطق الصناعية</p>
+    <div class="login-error" id="loginError">كلمة المرور غير صحيحة! حاول مرة أخرى.</div>
+    <form onsubmit="handleLogin(event)">
+      <div class="form-group" style="text-align: right;">
+        <label>كلمة المرور</label>
+        <input type="password" id="passwordInput" required placeholder="أدخل كلمة المرور للدخول...">
       </div>
-      <div style="overflow-x:auto;">
-        <table id="reportTable">
-          <thead>
-            <tr>
-              <th>المنطقة الصناعية</th>
-              <th>إجمالي القطع</th>
-              <th>جاري العمل</th>
-              <th>متوقف</th>
-              <th>منتهي</th>
-              <th>نسبة الإنجاز</th>
-            </tr>
-          </thead>
-          <tbody id="reportTableBody"></tbody>
-        </table>
-      </div>
-    </div>
-  </div>
-
-  <!-- 5. التقرير اليومي للموظفين -->
-  <div id="tab-daily" class="section">
-    <div class="form-card">
-      <h3 style="margin-top:0; color:var(--primary);">📝 تسجيل تقرير يومي وتحديث حركة قطعة</h3>
-      <form onsubmit="submitReport(event)">
-        <div class="form-group">
-          <label>اسم الموظف القائم بالإجراء</label>
-          <input type="text" id="repEmployee" list="empSuggestions" required placeholder="اكتب أو اختر اسم الموظف">
-          <datalist id="empSuggestions"></datalist>
-        </div>
-        <div class="form-group">
-          <label>اختر القطعة</label>
-          <select id="repPlotSelect" required onchange="fillCurrentReqActions()"></select>
-        </div>
-        <div class="form-group">
-          <label>الإجراء الذي تم اليوم (يُضاف لملخص القطعة وسجل الموظف تلقائياً)</label>
-          <textarea id="repAction" rows="2" required placeholder="مثال: تم سداد الرسوم وتقديم ملف المعاينة بالجهاز"></textarea>
-        </div>
-        <div class="form-group">
-          <label>تحديث الإجراءات المطلوبة المتبقية (اختياري)</label>
-          <input type="text" id="repReqActions" placeholder="يظهر هنا الإجراءات المطلوبة الحالية للقطعة لتعديلها إذا تم إنجاز جزء منها">
-        </div>
-        <div class="form-group">
-          <label>أوراق جديدة تم استلامها (تُضاف للموجود وتُحذف من الناقص تلقائياً)</label>
-          <input type="text" id="repNewDocs" placeholder="مثال: توكيل رسمي، صورة الرخصة">
-        </div>
-        <div class="form-group">
-          <label>حالة القطعة بعد إجراء اليوم</label>
-          <select id="repStatus" onchange="document.getElementById('repStopBox').style.display = this.value === 'متوقف' ? 'block' : 'none'">
-            <option value="جاري">جاري العمل</option>
-            <option value="متوقف">متوقف</option>
-            <option value="منتهي">منتهي</option>
-          </select>
-        </div>
-        <div class="form-group" id="repStopBox" style="display:none;">
-          <label style="color:var(--danger);">سبب التوقف (متوقفة على إيه)</label>
-          <input type="text" id="repStopReason" placeholder="مثال: في انتظار اعتماد اللجنة أو توقيع المالك">
-        </div>
-        <button type="submit" class="btn btn-primary" id="repBtn">حفظ التقرير وتحديث القطعة</button>
-      </form>
-    </div>
-  </div>
-
-  <!-- 6. إضافة قطعة جديدة -->
-  <div id="tab-add" class="section">
-    <div class="form-card">
-      <h3 style="margin-top:0; color:var(--success);">➕ إضافة ملف قطعة جديد للأرشيف</h3>
-      <form onsubmit="addPlot(event)">
-        <div class="form-group">
-          <label>رقم القطعة / اسم الملف</label>
-          <input type="text" id="newPlotId" required placeholder="مثال: قطعة 112 - شركة النور">
-        </div>
-        <div class="form-group">
-          <label>المنطقة الصناعية</label>
-          <input type="text" id="newZone" list="zonesSuggestions" required placeholder="اختر أو اكتب اسم المنطقة الصناعية">
-          <datalist id="zonesSuggestions">
-            <option value="المنطقة الصناعية الأولى">
-            <option value="المنطقة الصناعية الثانية">
-            <option value="المنطقة الصناعية الثالثة">
-            <option value="المنطقة الصناعية الرابعة">
-            <option value="المنطقة الصناعية السادسة">
-            <option value="منطقة المطورين الصناعية">
-          </datalist>
-        </div>
-        <div class="form-group">
-          <label style="color:#b45309;">🎯 الإجراءات المطلوبة للقطعة</label>
-          <textarea id="newReqActions" rows="2" placeholder="مثال: استخراج رخصة التشغيل، اعتماد الرسومات الهندسية، سداد القسط الثاني"></textarea>
-        </div>
-        <div class="form-group">
-          <label>ملخص الإجراءات السابقة التي تمت (إن وجد)</label>
-          <textarea id="newSummary" rows="2" placeholder="مثال: تم استلام الأرض ومحضر الاستلام"></textarea>
-        </div>
-        <div class="form-group">
-          <label>الموظف المسؤول حالياً</label>
-          <input type="text" id="newEmployee" list="empSuggestions" required placeholder="اسم الموظف">
-        </div>
-        <div class="form-group">
-          <label>الأوراق الموجودة بالملف</label>
-          <input type="text" id="newExisting" placeholder="مثال: محضر استلام، عقد تخصيص، بطاقة ضريبية">
-        </div>
-        <div class="form-group">
-          <label>الأوراق الناقصة المطلوبة</label>
-          <input type="text" id="newMissing" placeholder="مثال: موافقة الدفاع المدني، سجل صناعي">
-        </div>
-        <div class="form-group">
-          <label>الحالة الحالية</label>
-          <select id="newStatus" onchange="document.getElementById('newStopBox').style.display = this.value === 'متوقف' ? 'block' : 'none'">
-            <option value="جاري">جاري العمل</option>
-            <option value="متوقف">متوقف</option>
-            <option value="منتهي">منتهي</option>
-          </select>
-        </div>
-        <div class="form-group" id="newStopBox" style="display:none;">
-          <label style="color:var(--danger);">سبب التوقف</label>
-          <input type="text" id="newStopReason" placeholder="اذكر سبب توقف الملف">
-        </div>
-        <button type="submit" class="btn btn-success" id="addBtn">حفظ وإضافة القطعة</button>
-      </form>
-    </div>
+      <button type="submit" class="btn btn-primary" style="padding: 13px; font-size: 15px;">دخول للنظام ←</button>
+    </form>
   </div>
 </div>
 
-<!-- نافذة ملخص الإجراءات الكامل -->
+<div id="mainApp" style="display: none;">
+  <div class="header">
+    <h1>🏢 نظام إدارة الأرشيف والمناطق الصناعية</h1>
+    <p>متابعة حركة الملفات، الإجراءات المطلوبة والتراكمية، وتقارير الموظفين والمناطق</p>
+    <div class="user-bar">
+      <span class="role-badge" id="userRoleLabel">👤 صلاحية: مدير النظام</span>
+      <button class="logout-btn" onclick="handleLogout()">🚪 تسجيل خروج</button>
+    </div>
+  </div>
+
+  <div class="container">
+    <div class="stats-grid">
+      <div class="stat-card">
+        <div class="stat-label">📁 إجمالي القطع بالأرشيف</div>
+        <div class="stat-num" id="statTotal">0</div>
+      </div>
+      <div class="stat-card active-s">
+        <div class="stat-label">⚡ ملفات جاري العمل بها</div>
+        <div class="stat-num" style="color:#2563eb;" id="statActive">0</div>
+      </div>
+      <div class="stat-card stopped-s">
+        <div class="stat-label">⚠️ ملفات متوقفة</div>
+        <div class="stat-num" style="color:#dc2626;" id="statStopped">0</div>
+      </div>
+      <div class="stat-card done-s">
+        <div class="stat-label">✅ ملفات منتهية</div>
+        <div class="stat-num" style="color:#16a34a;" id="statDone">0</div>
+      </div>
+    </div>
+
+    <div class="nav-tabs">
+      <button class="tab-btn active" onclick="switchTab('plots', this)">📊 متابعة القطع</button>
+      <button class="tab-btn" onclick="switchTab('employees', this)">👥 متابعة الموظفين</button>
+      <button class="tab-btn" onclick="switchTab('zones', this)">🏭 المناطق الصناعية</button>
+      <button class="tab-btn" onclick="switchTab('reports', this)">📈 تقارير و Excel</button>
+      <button class="tab-btn" onclick="switchTab('daily', this)">📝 تقرير يومي</button>
+      <button class="tab-btn admin-only" onclick="switchTab('add', this)">➕ إضافة قطعة</button>
+    </div>
+
+    <div id="tab-plots" class="section active">
+      <div class="filter-bar">
+        <input type="text" id="searchInput" placeholder="🔍 ابحث برقم القطعة، الموظف، أو الإجراء..." onkeyup="renderPlots()">
+        <select id="zoneFilter" onchange="renderPlots()">
+          <option value="all">كل المناطق الصناعية</option>
+        </select>
+        <select id="statusFilter" onchange="renderPlots()">
+          <option value="all">كل الحالات</option>
+          <option value="جاري">جاري العمل</option>
+          <option value="متوقف">متوقف فقط</option>
+          <option value="منتهي">منتهي</option>
+        </select>
+      </div>
+      <div id="plotsList" class="plots-grid">
+        <div style="grid-column:1/-1; text-align:center; padding:30px;">جاري تحميل بيانات الأرشيف...</div>
+      </div>
+    </div>
+
+    <div id="tab-employees" class="section">
+      <div class="filter-bar" style="grid-template-columns: 2fr 1fr;">
+        <select id="empFilterSelect" onchange="renderEmployeesView()">
+          <option value="all">👥 عرض جميع الموظفين ومهامهم</option>
+        </select>
+        <button onclick="exportEmployeesExcel()" class="btn btn-success">📥 تصدير تقرير الموظفين (Excel)</button>
+      </div>
+      <div id="employeesContainer"></div>
+    </div>
+
+    <div id="tab-zones" class="section">
+      <div id="zonesContainer"></div>
+    </div>
+
+    <div id="tab-reports" class="section">
+      <div class="form-card" style="max-width: 100%;">
+        <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; margin-bottom:20px;">
+          <h3 style="margin:0;">📑 التقرير الإحصائي لحالة الملفات حسب المنطقة الصناعية</h3>
+          <div style="display:flex; gap:10px;">
+            <button onclick="exportToExcel()" class="btn btn-success" style="width:auto; padding:10px 18px;">📥 تصدير التقرير الشامل (Excel)</button>
+            <button onclick="window.print()" class="btn btn-primary" style="width:auto; padding:10px 18px;">🖨️ طباعة</button>
+          </div>
+        </div>
+        <div style="overflow-x:auto;">
+          <table id="reportTable">
+            <thead>
+              <tr>
+                <th>المنطقة الصناعية</th>
+                <th>إجمالي القطع</th>
+                <th>جاري العمل</th>
+                <th>متوقف</th>
+                <th>منتهي</th>
+                <th>نسبة الإنجاز</th>
+              </tr>
+            </thead>
+            <tbody id="reportTableBody"></tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <div id="tab-daily" class="section">
+      <div class="form-card">
+        <h3 style="margin-top:0; color:var(--primary);">📝 تسجيل تقرير يومي وتحديث حركة قطعة</h3>
+        <form onsubmit="submitReport(event)">
+          <div class="form-group">
+            <label>اسم الموظف القائم بالإجراء</label>
+            <input type="text" id="repEmployee" list="empSuggestions" required placeholder="اكتب أو اختر اسم الموظف">
+            <datalist id="empSuggestions"></datalist>
+          </div>
+          <div class="form-group">
+            <label>اختر القطعة</label>
+            <select id="repPlotSelect" required onchange="fillCurrentReqActions()"></select>
+          </div>
+          <div class="form-group">
+            <label>الإجراء الذي تم اليوم (يُضاف لملخص القطعة وسجل الموظف تلقائياً)</label>
+            <textarea id="repAction" rows="2" required placeholder="مثال: تم سداد الرسوم وتقديم ملف المعاينة بالجهاز"></textarea>
+          </div>
+          <div class="form-group">
+            <label>تحديث الإجراءات المطلوبة المتبقية (اختياري)</label>
+            <input type="text" id="repReqActions" placeholder="يظهر هنا الإجراءات المطلوبة الحالية للقطعة لتعديلها إذا تم إنجاز جزء منها">
+          </div>
+          <div class="form-group">
+            <label>أوراق جديدة تم استلامها (تُضاف للموجود وتُحذف من الناقص تلقائياً)</label>
+            <input type="text" id="repNewDocs" placeholder="مثال: توكيل رسمي، صورة الرخصة">
+          </div>
+          <div class="form-group">
+            <label>حالة القطعة بعد إجراء اليوم</label>
+            <select id="repStatus" onchange="document.getElementById('repStopBox').style.display = this.value === 'متوقف' ? 'block' : 'none'">
+              <option value="جاري">جاري العمل</option>
+              <option value="متوقف">متوقف</option>
+              <option value="منتهي">منتهي</option>
+            </select>
+          </div>
+          <div class="form-group" id="repStopBox" style="display:none;">
+            <label style="color:var(--danger);">سبب التوقف (متوقفة على إيه)</label>
+            <input type="text" id="repStopReason" placeholder="مثال: في انتظار اعتماد اللجنة أو توقيع المالك">
+          </div>
+          <button type="submit" class="btn btn-primary" id="repBtn">حفظ التقرير وتحديث القطعة</button>
+        </form>
+      </div>
+    </div>
+
+    <div id="tab-add" class="section">
+      <div class="form-card">
+        <h3 style="margin-top:0; color:var(--success);">➕ إضافة ملف قطعة جديد للأرشيف</h3>
+        <form onsubmit="addPlot(event)">
+          <div class="form-group">
+            <label>رقم القطعة / اسم الملف</label>
+            <input type="text" id="newPlotId" required placeholder="مثال: قطعة 112 - شركة النور">
+          </div>
+          <div class="form-group">
+            <label>المنطقة الصناعية</label>
+            <input type="text" id="newZone" list="zonesSuggestions" required placeholder="اختر أو اكتب اسم المنطقة الصناعية">
+            <datalist id="zonesSuggestions">
+              <option value="المنطقة الصناعية الأولى">
+              <option value="المنطقة الصناعية الثانية">
+              <option value="المنطقة الصناعية الثالثة">
+              <option value="المنطقة الصناعية الرابعة">
+              <option value="المنطقة الصناعية السادسة">
+              <option value="منطقة المطورين الصناعية">
+            </datalist>
+          </div>
+          <div class="form-group">
+            <label style="color:#b45309;">🎯 الإجراءات المطلوبة للقطعة</label>
+            <textarea id="newReqActions" rows="2" placeholder="مثال: استخراج رخصة التشغيل، اعتماد الرسومات الهندسية، سداد القسط الثاني"></textarea>
+          </div>
+          <div class="form-group">
+            <label>ملخص الإجراءات السابقة التي تمت (إن وجد)</label>
+            <textarea id="newSummary" rows="2" placeholder="مثال: تم استلام الأرض ومحضر الاستلام"></textarea>
+          </div>
+          <div class="form-group">
+            <label>الموظف المسؤول حالياً</label>
+            <input type="text" id="newEmployee" list="empSuggestions" required placeholder="اسم الموظف">
+          </div>
+          <div class="form-group">
+            <label>الأوراق الموجودة بالملف</label>
+            <input type="text" id="newExisting" placeholder="مثال: محضر استلام، عقد تخصيص، بطاقة ضريبية">
+          </div>
+          <div class="form-group">
+            <label>الأوراق الناقصة المطلوبة</label>
+            <input type="text" id="newMissing" placeholder="مثال: موافقة الدفاع المدني، سجل صناعي">
+          </div>
+          <div class="form-group">
+            <label>الحالة الحالية</label>
+            <select id="newStatus" onchange="document.getElementById('newStopBox').style.display = this.value === 'متوقف' ? 'block' : 'none'">
+              <option value="جاري">جاري العمل</option>
+              <option value="متوقف">متوقف</option>
+              <option value="منتهي">منتهي</option>
+            </select>
+          </div>
+          <div class="form-group" id="newStopBox" style="display:none;">
+            <label style="color:var(--danger);">سبب التوقف</label>
+            <input type="text" id="newStopReason" placeholder="اذكر سبب توقف الملف">
+          </div>
+          <button type="submit" class="btn btn-success" id="addBtn">حفظ وإضافة القطعة</button>
+        </form>
+      </div>
+    </div>
+  </div>
+</div>
+
 <div class="modal" id="historyModal" onclick="if(event.target===this) this.style.display='none'">
   <div class="modal-content">
     <div style="display:flex; justify-content:space-between; align-items:center; border-bottom:1px solid #e2e8f0; padding-bottom:12px; margin-bottom:15px;">
@@ -313,7 +334,6 @@
   </div>
 </div>
 
-<!-- نافذة تعديل بيانات القطعة -->
 <div class="modal" id="editModal" onclick="if(event.target===this) this.style.display='none'">
   <div class="modal-content">
     <div style="display:flex; justify-content:space-between; align-items:center; border-bottom:1px solid #e2e8f0; padding-bottom:12px; margin-bottom:15px;">
@@ -363,10 +383,60 @@
 </div>
 
 <script>
+  const ADMIN_PASS = "admin123";
+  const STAFF_PASS = "staff123";
+
   const PROJECT_ID = "art-company-fabc2";
   const HOST = "firestore.googleapis." + "com";
   const BASE_URL = "https://" + HOST + "/v1/projects/" + PROJECT_ID + "/databases/(default)/documents/plots";
   let allPlots = [];
+  let currentRole = localStorage.getItem("archive_role") || null;
+
+  function checkAuth() {
+    if (currentRole === "admin" || currentRole === "staff") {
+      document.getElementById("loginScreen").style.display = "none";
+      document.getElementById("mainApp").style.display = "block";
+      
+      const isAdmin = currentRole === "admin";
+      document.getElementById("userRoleLabel").innerText = isAdmin ? "👑 صلاحية: مدير النظام (تحكم كامل)" : "👤 صلاحية: موظف (إدخال تقارير ومتابعة)";
+      
+      document.querySelectorAll(".admin-only").forEach(el => {
+        el.style.display = isAdmin ? "" : "none";
+      });
+
+      loadPlots();
+    } else {
+      document.getElementById("loginScreen").style.display = "flex";
+      document.getElementById("mainApp").style.display = "none";
+    }
+  }
+
+  function handleLogin(e) {
+    e.preventDefault();
+    const pass = document.getElementById("passwordInput").value.trim();
+    const errorBox = document.getElementById("loginError");
+
+    if (pass === ADMIN_PASS) {
+      currentRole = "admin";
+      localStorage.setItem("archive_role", "admin");
+      errorBox.style.display = "none";
+      checkAuth();
+    } else if (pass === STAFF_PASS) {
+      currentRole = "staff";
+      localStorage.setItem("archive_role", "staff");
+      errorBox.style.display = "none";
+      checkAuth();
+    } else {
+      errorBox.style.display = "block";
+    }
+  }
+
+  function handleLogout() {
+    localStorage.removeItem("archive_role");
+    currentRole = null;
+    document.getElementById("passwordInput").value = "";
+    checkAuth();
+  }
 
   function switchTab(tab, btn) {
     document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
@@ -485,7 +555,7 @@
     }
 
     if (emps.length === 0) {
-      container.innerHTML = '<div class="form-card" style="text-align:center; color:var(--muted);">لا توجد تقارير موظفين مسجلة بعد. ابدئي بتسجيل تقرير يومي أو إضافة قطعة وتحديد الموظف المسؤول.</div>';
+      container.innerHTML = '<div class="form-card" style="text-align:center; color:var(--muted);">لا توجد تقارير موظفين مسجلة بعد.</div>';
       return;
     }
 
@@ -575,40 +645,24 @@
       return;
     }
 
-    const headers = [
-      "اسم الموظف",
-      "إجمالي القطع",
-      "عدد المنتهي (اللي خلصه)",
-      "عدد الجاري (اللي لسه)",
-      "عدد المتوقف",
-      "تفاصيل القطع المتوقفة وسبب ومدة التوقف"
-    ];
-
+    const headers = ["اسم الموظف", "إجمالي القطع", "عدد المنتهي", "عدد الجاري", "عدد المتوقف", "تفاصيل القطع المتوقفة وسبب ومدة التوقف"];
     const rows = emps.map(emp => {
       const empPlots = allPlots.filter(p => p.history.some(h => h.employee && h.employee.trim() === emp));
       const done = empPlots.filter(p => p.status === 'منتهي').length;
       const active = empPlots.filter(p => p.status === 'جاري').length;
       const stopped = empPlots.filter(p => p.status === 'متوقف');
-
       const stoppedDetails = stopped.map(p => `${p.plotId} (متوقف ${getStopDays(p)} يوم بسبب: ${p.stopReason})`).join(" | ");
 
-      return [
-        emp,
-        empPlots.length,
-        done,
-        active,
-        stopped.length,
-        stoppedDetails || "لا يوجد"
-      ].map(val => `"${String(val).replace(/"/g, '""')}"`).join(",");
+      return [emp, empPlots.length, done, active, stopped.length, stoppedDetails || "لا يوجد"]
+        .map(val => `"${String(val).replace(/"/g, '""')}"`).join(",");
     });
 
     const csvContent = "\uFEFF" + headers.join(",") + "\n" + rows.join("\n");
     const blob = new Blob([csvContent], { type: "text/csv;charset=utf-8;" });
     const url = URL.createObjectURL(blob);
     const link = document.createElement("a");
-    const today = new Date().toISOString().split('T')[0];
     link.setAttribute("href", url);
-    link.setAttribute("download", `تقرير_اداء_ومهام_الموظفين_${today}.csv`);
+    link.setAttribute("download", `تقرير_الموظفين_${new Date().toISOString().split('T')[0]}.csv`);
     document.body.appendChild(link);
     link.click();
     document.body.removeChild(link);
@@ -619,6 +673,7 @@
     const search = document.getElementById('searchInput').value.toLowerCase();
     const zoneVal = document.getElementById('zoneFilter').value;
     const statusVal = document.getElementById('statusFilter').value;
+    const isAdmin = currentRole === "admin";
     list.innerHTML = '';
 
     const filtered = allPlots.filter(p => {
@@ -643,6 +698,7 @@
       const lastAction = p.history.length > 0 ? p.history[p.history.length - 1].action : "لا يوجد إجراءات";
       const employees = getEmployeesList(p.history);
       const empHtml = employees.map(e => `<span class="emp-tag">👤 ${e}</span>`).join('');
+      const editBtnHtml = isAdmin ? `<button class="btn btn-warning" onclick="openEditModal('${p.id}')" style="flex:1;">✏️ تعديل</button>` : '';
 
       list.innerHTML += `
         <div class="plot-card">
@@ -673,7 +729,7 @@
 
           <div class="btn-group">
             <button class="btn btn-outline" onclick="showHistory('${p.id}')" style="flex:2;">📜 السجل (${p.history.length})</button>
-            <button class="btn btn-warning" onclick="openEditModal('${p.id}')" style="flex:1;">✏️ تعديل</button>
+            ${editBtnHtml}
           </div>
         </div>
       `;
@@ -683,6 +739,7 @@
   function renderZonesView() {
     const container = document.getElementById('zonesContainer');
     const zones = [...new Set(allPlots.map(p => p.zone))];
+    const isAdmin = currentRole === "admin";
     if (zones.length === 0) {
       container.innerHTML = '<div class="form-card" style="text-align:center;">لا توجد مناطق مسجلة بعد.</div>';
       return;
@@ -712,6 +769,8 @@
         const lastAct = p.history.length > 0 ? p.history[p.history.length - 1].action : "-";
         const emps = getEmployeesList(p.history).join('، ');
         const color = p.status === 'متوقف' ? '#dc2626' : (p.status === 'منتهي' ? '#16a34a' : '#2563eb');
+        const editLink = isAdmin ? `<button onclick="openEditModal('${p.id}')" style="background:none; border:none; color:#b45309; font-size:12px; font-weight:bold; cursor:pointer; padding:0;">✏️ تعديل</button>` : '';
+        
         html += `
           <div style="border:1px solid #e2e8f0; border-right:4px solid ${color}; padding:12px; border-radius:10px; background:#f8fafc;">
             <div style="display:flex; justify-content:space-between; font-weight:bold;">
@@ -723,7 +782,7 @@
             <div style="font-size:12px; color:#1e3a8a; margin-top:4px;"><b>الموظفون:</b> ${emps}</div>
             <div style="margin-top:8px; display:flex; gap:12px;">
               <button onclick="showHistory('${p.id}')" style="background:none; border:none; color:#2563eb; font-size:12px; font-weight:bold; cursor:pointer; padding:0;">📜 السجل</button>
-              <button onclick="openEditModal('${p.id}')" style="background:none; border:none; color:#b45309; font-size:12px; font-weight:bold; cursor:pointer; padding:0;">✏️ تعديل</button>
+              ${editLink}
             </div>
           </div>
         `;
@@ -784,54 +843,29 @@
       return;
     }
 
-    const headers = [
-      "رقم القطعة / الملف",
-      "المنطقة الصناعية",
-      "الحالة الحالية",
-      "الإجراءات المطلوبة",
-      "مدة التوقف (بالأيام)",
-      "سبب التوقف",
-      "الأوراق الموجودة",
-      "الأوراق الناقصة",
-      "الموظفون المتعاملون",
-      "ملخص آخر إجراء",
-      "إجمالي عدد الإجراءات"
-    ];
-
+    const headers = ["رقم القطعة", "المنطقة الصناعية", "الحالة", "الإجراءات المطلوبة", "مدة التوقف (أيام)", "سبب التوقف", "الأوراق الموجودة", "الأوراق الناقصة", "الموظفون", "آخر إجراء", "عدد الإجراءات"];
     const rows = allPlots.map(p => {
       const stopDays = p.status === 'متوقف' ? getStopDays(p) : 0;
       const emps = getEmployeesList(p.history).join(' - ');
       const lastAct = p.history.length > 0 ? p.history[p.history.length - 1].action : "";
       
-      return [
-        p.plotId,
-        p.zone,
-        p.status,
-        p.reqActions || "-",
-        stopDays,
-        p.stopReason || "-",
-        p.existingDocs || "-",
-        p.missingDocs || "-",
-        emps || "-",
-        lastAct,
-        p.history.length
-      ].map(val => `"${String(val).replace(/"/g, '""')}"`).join(",");
+      return [p.plotId, p.zone, p.status, p.reqActions || "-", stopDays, p.stopReason || "-", p.existingDocs || "-", p.missingDocs || "-", emps || "-", lastAct, p.history.length]
+        .map(val => `"${String(val).replace(/"/g, '""')}"`).join(",");
     });
 
     const csvContent = "\uFEFF" + headers.join(",") + "\n" + rows.join("\n");
     const blob = new Blob([csvContent], { type: "text/csv;charset=utf-8;" });
     const url = URL.createObjectURL(blob);
-    
     const link = document.createElement("a");
-    const today = new Date().toISOString().split('T')[0];
     link.setAttribute("href", url);
-    link.setAttribute("download", `تقرير_متابعة_القطع_والارشيف_${today}.csv`);
+    link.setAttribute("download", `تقرير_القطع_والارشيف_${new Date().toISOString().split('T')[0]}.csv`);
     document.body.appendChild(link);
     link.click();
     document.body.removeChild(link);
   }
 
   function openEditModal(docId) {
+    if (currentRole !== "admin") return;
     const plot = allPlots.find(p => p.id === docId);
     if (!plot) return;
 
@@ -850,6 +884,7 @@
 
   async function saveEditedPlot(e) {
     e.preventDefault();
+    if (currentRole !== "admin") return;
     const btn = document.getElementById('saveEditBtn');
     const docId = document.getElementById('editDocId').value;
     const plot = allPlots.find(p => p.id === docId);
@@ -893,6 +928,7 @@
   }
 
   async function deletePlot() {
+    if (currentRole !== "admin") return;
     const docId = document.getElementById('editDocId').value;
     if (!confirm("هل أنتِ متأكدة من حذف ملف هذه القطعة نهائياً من الأرشيف؟")) return;
 
@@ -931,6 +967,7 @@
 
   async function addPlot(e) {
     e.preventDefault();
+    if (currentRole !== "admin") return;
     const btn = document.getElementById('addBtn');
     btn.disabled = true; btn.innerText = "جاري الحفظ...";
 
@@ -992,60 +1029,4 @@
         plot.stopDate = "";
       }
 
-      plot.reqActions = updatedReqActions;
-      plot.status = status;
-      plot.stopReason = status === 'متوقف' ? stopReason : "";
-      plot.history.push({
-        date: new Date().toLocaleString('ar-EG'),
-        employee: emp,
-        action: act + (newDocs ? ` (استلام: ${newDocs})` : "")
-      });
-
-      await saveToFirestore(docId, plot);
-      alert("تم حفظ التقرير وتحديث سجل القطعة والموظف!");
-      e.target.reset();
-      await loadPlots();
-      switchTab('employees', document.querySelectorAll('.tab-btn')[1]);
-    } catch (err) {
-      alert("خطأ: " + err.message);
-    } finally {
-      btn.disabled = false; btn.innerText = "حفظ التقرير وتحديث القطعة";
-    }
-  }
-
-  function showHistory(docId) {
-    const plot = allPlots.find(p => p.id === docId);
-    const emps = getEmployeesList(plot.history).join('، ');
-    document.getElementById('modalTitle').innerText = `ملخص إجراءات: ${plot.plotId}`;
-    
-    let html = `
-      <div style="background:#f8fafc; padding:15px; border-radius:10px; margin-bottom:20px; border:1px solid #e2e8f0;">
-        <div style="margin-bottom:6px;"><b>🏭 المنطقة الصناعية:</b> ${plot.zone} | <b>الحالة:</b> ${plot.status}</div>
-        ${plot.reqActions ? `<div style="margin-bottom:6px; color:#b45309;"><b>🎯 الإجراءات المطلوبة:</b> ${plot.reqActions}</div>` : ''}
-        <div style="margin-bottom:6px;"><b>👥 الموظفون المتعاملون:</b> ${emps}</div>
-        <div style="margin-bottom:6px;"><b>✅ الأوراق الموجودة:</b> ${plot.existingDocs || 'لا يوجد'}</div>
-        <div style="color:var(--danger);"><b>❌ الأوراق الناقصة:</b> ${plot.missingDocs || 'مكتمل'}</div>
-      </div>
-      <h4 style="margin-bottom:15px; color:#334155;">التسلسل الزمني للإجراءات:</h4>
-    `;
-
-    plot.history.forEach((h, i) => {
-      html += `
-        <div class="timeline-item">
-          <div style="display:flex; justify-content:space-between; align-items:center;">
-            <strong style="color:var(--primary);">${i + 1}. الموظف: ${h.employee}</strong>
-            <small style="color:var(--muted);">${h.date}</small>
-          </div>
-          <div style="margin-top:5px; font-size:14px; line-height:1.5;">${h.action}</div>
-        </div>
-      `;
-    });
-
-    document.getElementById('modalBody').innerHTML = html;
-    document.getElementById('historyModal').style.display = 'flex';
-  }
-
-  loadPlots();
-</script>
-</body>
-</html>
+      plot.reqActions = updated
