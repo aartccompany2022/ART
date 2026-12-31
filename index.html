@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>شركة آرت (ART) - إدارة الأرشيف والمناطق الصناعية</title>
+  <title>شركة آرت (ART) - النظام الشامل لتراخيص المصانع والشركات</title>
   <style>
     :root {
       --primary: #1e3a8a;
@@ -15,6 +15,7 @@
       --danger: #dc2626;
       --danger-bg: #fef2f2;
       --success: #16a34a;
+      --success-bg: #f0fdf4;
       --warning: #d97706;
     }
     * { box-sizing: border-box; font-family: 'Segoe UI', Tahoma, sans-serif; }
@@ -31,7 +32,7 @@
     .role-badge { background: rgba(255,255,255,0.15); padding: 4px 12px; border-radius: 20px; font-size: 12px; font-weight: bold; }
     .logout-btn { background: #dc2626; color: white; border: none; padding: 5px 14px; border-radius: 20px; font-size: 12px; font-weight: bold; cursor: pointer; }
     .container { max-width: 1200px; margin: -20px auto 30px; padding: 0 15px; }
-    .welcome-card { background: linear-gradient(to left, #eff6ff, #ffffff); border-right: 6px solid #1e3a8a; border-radius: 16px; padding: 22px 25px; margin-bottom: 20px; box-shadow: 0 4px 15px rgba(30,58,138,0.08); max-width: 700px; margin-left: auto; margin-right: auto; }
+    .welcome-card { background: linear-gradient(to left, #eff6ff, #ffffff); border-right: 6px solid #1e3a8a; border-radius: 16px; padding: 22px 25px; margin-bottom: 20px; box-shadow: 0 4px 15px rgba(30,58,138,0.08); max-width: 750px; margin-left: auto; margin-right: auto; }
     .welcome-card h2 { margin: 0 0 8px; color: #1e3a8a; font-size: 20px; }
     .welcome-card p { margin: 0; color: #334155; font-size: 14px; line-height: 1.6; }
     .urgent-banner { background: #fef2f2; border: 2px solid #dc2626; border-radius: 14px; padding: 16px 20px; margin-bottom: 22px; display: none; }
@@ -52,8 +53,8 @@
     .section.active { display: block; }
     .filter-bar { display: grid; grid-template-columns: 2fr 1fr 1fr; gap: 12px; background: var(--card-bg); padding: 15px; border-radius: 14px; margin-bottom: 20px; }
     @media (max-width: 768px) { .filter-bar { grid-template-columns: 1fr; } }
-    input, select, textarea { width: 100%; padding: 11px 14px; border: 1px solid #cbd5e1; border-radius: 10px; font-size: 14px; background: #f8fafc; }
-    .plots-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(340px, 1fr)); gap: 18px; }
+    input[type="text"], input[type="password"], select, textarea { width: 100%; padding: 11px 14px; border: 1px solid #cbd5e1; border-radius: 10px; font-size: 14px; background: #f8fafc; }
+    .plots-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(350px, 1fr)); gap: 18px; }
     .plot-card { background: var(--card-bg); border-radius: 16px; padding: 20px; box-shadow: 0 4px 12px rgba(0,0,0,0.05); border: 1px solid #e2e8f0; display: flex; flex-direction: column; justify-content: space-between; }
     .plot-header { display: flex; justify-content: space-between; align-items: flex-start; border-bottom: 1px solid #f1f5f9; padding-bottom: 12px; margin-bottom: 12px; }
     .plot-title { font-size: 18px; font-weight: 800; color: #0f172a; margin: 0; }
@@ -76,9 +77,19 @@
     .btn-warning { background: #fef3c7; color: #b45309; border: 1px solid #fde68a; }
     .btn-danger { background: #fee2e2; color: #b91c1c; border: 1px solid #fecaca; }
     .btn-outline { background: #eff6ff; color: var(--primary); border: 1px solid #bfdbfe; }
-    .form-card { background: var(--card-bg); padding: 25px; border-radius: 16px; box-shadow: 0 4px 12px rgba(0,0,0,0.05); max-width: 700px; margin: auto; }
+    .form-card { background: var(--card-bg); padding: 25px; border-radius: 16px; box-shadow: 0 4px 12px rgba(0,0,0,0.05); max-width: 750px; margin: auto; }
     .form-group { margin-bottom: 16px; }
     label { display: block; margin-bottom: 6px; font-weight: 700; font-size: 14px; color: #334155; }
+
+    .docs-checklist { background: #f8fafc; border: 1px solid #cbd5e1; border-radius: 12px; padding: 15px; margin-top: 8px; max-height: 380px; overflow-y: auto; }
+    .doc-check-item { display: flex; align-items: center; gap: 10px; padding: 9px 12px; background: #fff; border: 1px solid #e2e8f0; border-radius: 8px; margin-bottom: 8px; cursor: pointer; transition: all 0.15s; }
+    .doc-check-item:hover { border-color: var(--primary-light); }
+    .doc-check-item input[type="checkbox"] { width: 18px; height: 18px; accent-color: var(--success); cursor: pointer; margin: 0; flex-shrink: 0; }
+    .doc-check-item.checked { background: var(--success-bg); border-color: #86efac; }
+    .doc-status-pill { margin-right: auto; font-size: 11px; font-weight: bold; padding: 2px 8px; border-radius: 10px; flex-shrink: 0; }
+    .pill-ok { background: #dcfce7; color: #166534; }
+    .pill-no { background: #fee2e2; color: #991b1b; }
+
     .emp-card { background: var(--card-bg); border-radius: 16px; padding: 22px; box-shadow: 0 4px 12px rgba(0,0,0,0.05); border: 1px solid #e2e8f0; margin-bottom: 20px; }
     .emp-header { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px; border-bottom: 2px solid #f1f5f9; padding-bottom: 15px; margin-bottom: 15px; }
     .emp-tasks-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 15px; }
@@ -99,7 +110,7 @@
   <div class="login-box">
     <div style="font-size: 40px; margin-bottom: 10px;">🔐</div>
     <h2>شركة آرت (ART Company)</h2>
-    <p>نظام إدارة الأرشيف والمناطق الصناعية</p>
+    <p>نظام إدارة الأرشيف وتراخيص المصانع والشركات</p>
     <div class="login-error" id="loginError">كلمة المرور غير صحيحة! حاول مرة أخرى.</div>
     <form onsubmit="handleLogin(event)">
       <div class="form-group" style="text-align: right;">
@@ -111,10 +122,11 @@
   </div>
 </div>
 
+<!-- بوابة العملاء -->
 <div id="clientApp" style="display: none;">
   <div class="header">
     <h1>🏢 شركة آرت (ART Company) - بوابة العملاء</h1>
-    <p>منصة استقبال طلبات العملاء ومتابعة إجراءات المناطق الصناعية</p>
+    <p>خدمات تراخيص المصانع، هيئة التنمية الصناعية، أجهزة المدن، والسجلات والضرائب</p>
     <div class="user-bar">
       <span class="role-badge">🤝 بوابة عملاء شركة آرت</span>
       <button class="logout-btn" onclick="handleLogout()">🚪 تسجيل خروج</button>
@@ -123,34 +135,36 @@
   <div class="container" style="margin-top: 20px;">
     <div class="welcome-card">
       <h2>👋 أهلاً بك في شركة آرت (ART Company)!</h2>
-      <p>يسعدنا دائماً خدمتك وتيسير كافة إجراءاتك في المناطق الصناعية. يرجى تسجيل بيانات القطعة والأوراق المتوفرة لديك وتحديد الإجراء المطلوب في النموذج بالأسفل، وسيقوم فريقنا المختص بمراجعة ملفك والبدء في التنفيذ والتواصل معك في أسرع وقت.</p>
+      <p>يسعدنا دائماً خدمتك وتيسير كافة إجراءاتك في هيئة التنمية الصناعية، أجهزة المدن، السجل التجاري، الضرائب، وكافة الجهات الحكومية. يرجى اختيار الإجراء المطلوب وتحديد الأوراق المتوفرة لديك حالياً، وسيقوم فريقنا المختص بمراجعة ملفك والبدء في التنفيذ فوراً.</p>
     </div>
     <div class="form-card" id="clientFormCard">
-      <h3 style="margin-top: 0; color: var(--primary);">📋 بيانات القطعة والطلب</h3>
+      <h3 style="margin-top: 0; color: var(--primary);">📋 بيانات المنشأة والإجراء المطلوب</h3>
       <form onsubmit="submitClientRequest(event)">
         <div class="form-group">
-          <label>اسم العميل / اسم الشركة</label>
-          <input type="text" id="cliName" required placeholder="مثال: شركة الأمل للصناعات">
+          <label>اسم العميل / اسم الشركة أو المصنع</label>
+          <input type="text" id="cliName" required placeholder="مثال: شركة الأمل للصناعات الهندسية">
         </div>
         <div class="form-group">
           <label>رقم الهاتف للتواصل</label>
           <input type="text" id="cliPhone" required placeholder="مثال: 010xxxxxxxx">
         </div>
         <div class="form-group">
-          <label>رقم القطعة</label>
+          <label>رقم القطعة / العنوان</label>
           <input type="text" id="cliPlotId" required placeholder="مثال: قطعة 45">
         </div>
         <div class="form-group">
-          <label>المنطقة الصناعية</label>
+          <label>المنطقة الصناعية / المدينة</label>
           <input type="text" id="cliZone" list="zonesSuggestions" required placeholder="اختر أو اكتب المنطقة الصناعية">
         </div>
         <div class="form-group">
-          <label style="color:#b45309;">🎯 الإجراء المطلوب تنفيذه</label>
-          <textarea id="cliReqActions" rows="3" required placeholder="اشرح بالتفصيل الإجراء المطلوب..."></textarea>
+          <label style="color:#b45309;">🎯 اختر الإجراء المطلوب</label>
+          <select id="cliProcSelect" required onchange="renderChecklist('cliDocsBox', this.value, [])"></select>
         </div>
         <div class="form-group">
-          <label>الأوراق والمستندات المتوفرة لديك حالياً</label>
-          <textarea id="cliExisting" rows="2" placeholder="مثال: عقد التخصيص، السجل التجاري..."></textarea>
+          <label>✅ حدد الأوراق المتوفرة لديك حالياً (ضع علامة صح أمام المتوفر):</label>
+          <div id="cliDocsBox" class="docs-checklist">
+            <small style="color:var(--muted);">اختر الإجراء أولاً لتظهر قائمة الأوراق المطلوبة له...</small>
+          </div>
         </div>
         <button type="submit" class="btn btn-success" id="cliSubmitBtn" style="padding: 14px;">📤 إرسال البيانات والطلب لشركة آرت</button>
       </form>
@@ -158,16 +172,17 @@
     <div class="form-card" id="clientSuccessCard" style="display: none; text-align: center; padding: 40px 20px;">
       <div style="font-size: 50px; margin-bottom: 15px;">✅</div>
       <h2 style="color: var(--success);">شكراً لتواصلك مع شركة آرت!</h2>
-      <p style="color: var(--muted); margin-bottom: 25px;">تم استلام بياناتك وطلبك بنجاح وتسجيله في نظام الشركة، وسيقوم الموظف المختص بالتواصل معك قريباً.</p>
+      <p style="color: var(--muted); margin-bottom: 25px;">تم استلام بياناتك وتحديد الأوراق المتوفرة والناقصة بنجاح، وسيقوم فريقنا بالتواصل معك قريباً.</p>
       <button onclick="resetClientForm()" class="btn btn-primary" style="max-width: 250px;">➕ إضافة طلب لقطعة أخرى</button>
     </div>
   </div>
 </div>
 
+<!-- نظام الإدارة والموظفين -->
 <div id="mainApp" style="display: none;">
   <div class="header">
-    <h1>🏢 شركة آرت (ART) - نظام إدارة الأرشيف والمناطق الصناعية</h1>
-    <p>متابعة حركة الملفات، الإجراءات المطلوبة والتراكمية، وتقارير الموظفين والمناطق</p>
+    <h1>🏢 شركة آرت (ART) - نظام إدارة تراخيص المصانع والشركات</h1>
+    <p>متابعة إجراءات الهيئة، جهاز المدينة، المباني، الضرائب، السجلات، وتقارير الموظفين</p>
     <div class="user-bar">
       <span class="role-badge" id="userRoleLabel">👑 مدير النظام</span>
       <button class="logout-btn" onclick="handleLogout()">🚪 تسجيل خروج</button>
@@ -177,7 +192,7 @@
   <div class="container">
     <div class="urgent-banner" id="urgentBanner">
       <div class="urgent-header">
-        <span>🚨 تنبيه عاجل: قطع متوقفة منذ أكثر من أسبوع (7 أيام فأكثر)</span>
+        <span>🚨 تنبيه عاجل: ملفات متوقفة منذ أكثر من أسبوع (7 أيام فأكثر)</span>
         <span class="badge bg-stopped" id="urgentCountBadge">0</span>
       </div>
       <div class="urgent-list" id="urgentList"></div>
@@ -185,7 +200,7 @@
 
     <div class="stats-grid">
       <div class="stat-card">
-        <div class="stat-label">📁 إجمالي القطع</div>
+        <div class="stat-label">📁 إجمالي الملفات</div>
         <div class="stat-num" id="statTotal">0</div>
       </div>
       <div class="stat-card active-s">
@@ -203,17 +218,18 @@
     </div>
 
     <div class="nav-tabs">
-      <button class="tab-btn active" onclick="switchTab('plots', this)">📊 متابعة القطع</button>
+      <button class="tab-btn active" onclick="switchTab('plots', this)">📊 متابعة الملفات</button>
       <button class="tab-btn" onclick="switchTab('employees', this)">👥 متابعة الموظفين</button>
       <button class="tab-btn" onclick="switchTab('zones', this)">🏭 المناطق الصناعية</button>
       <button class="tab-btn" onclick="switchTab('reports', this)">📈 تقارير و Excel</button>
       <button class="tab-btn" onclick="switchTab('daily', this)">📝 تقرير يومي</button>
-      <button class="tab-btn admin-only" onclick="switchTab('add', this)">➕ إضافة قطعة</button>
+      <button class="tab-btn admin-only" onclick="switchTab('add', this)">➕ إضافة ملف جديد</button>
     </div>
 
+    <!-- 1. متابعة القطع -->
     <div id="tab-plots" class="section active">
       <div class="filter-bar">
-        <input type="text" id="searchInput" placeholder="🔍 ابحث برقم القطعة أو الموظف..." onkeyup="renderPlots()">
+        <input type="text" id="searchInput" placeholder="🔍 ابحث برقم القطعة، اسم المصنع، الإجراء، أو الموظف..." onkeyup="renderPlots()">
         <select id="zoneFilter" onchange="renderPlots()">
           <option value="all">كل المناطق الصناعية</option>
         </select>
@@ -227,6 +243,7 @@
       <div id="plotsList" class="plots-grid"></div>
     </div>
 
+    <!-- 2. متابعة الموظفين -->
     <div id="tab-employees" class="section">
       <div class="filter-bar" style="grid-template-columns: 2fr 1fr;">
         <select id="empFilterSelect" onchange="renderEmployeesView()">
@@ -237,10 +254,12 @@
       <div id="employeesContainer"></div>
     </div>
 
+    <!-- 3. المناطق الصناعية -->
     <div id="tab-zones" class="section">
       <div id="zonesContainer"></div>
     </div>
 
+    <!-- 4. التقارير -->
     <div id="tab-reports" class="section">
       <div class="form-card" style="max-width: 100%;">
         <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; margin-bottom:20px;">
@@ -268,33 +287,30 @@
       </div>
     </div>
 
+    <!-- 5. التقرير اليومي للموظفين -->
     <div id="tab-daily" class="section">
       <div class="form-card">
-        <h3 style="margin-top:0; color:var(--primary);">📝 تسجيل تقرير يومي</h3>
+        <h3 style="margin-top:0; color:var(--primary);">📝 تسجيل تقرير يومي وتحديث الأوراق</h3>
         <form onsubmit="submitReport(event)">
           <div class="form-group">
             <label>اسم الموظف</label>
-            <input type="text" id="repEmployee" list="empSuggestions" required>
+            <input type="text" id="repEmployee" list="empSuggestions" required placeholder="اكتب اسم الموظف">
             <datalist id="empSuggestions"></datalist>
           </div>
           <div class="form-group">
-            <label>اختر القطعة</label>
-            <select id="repPlotSelect" required onchange="fillCurrentReqActions()"></select>
+            <label>اختر الملف / القطعة</label>
+            <select id="repPlotSelect" required onchange="loadPlotForDailyReport()"></select>
           </div>
           <div class="form-group">
             <label>الإجراء الذي تم اليوم</label>
-            <textarea id="repAction" rows="2" required></textarea>
+            <textarea id="repAction" rows="2" required placeholder="مثال: تم تقديم الملف في الهيئة/الجهاز وسداد الرسوم"></textarea>
+          </div>
+          <div class="form-group" id="repDocsGroup" style="display:none;">
+            <label style="color:var(--success);">✅ تحديث حالة الأوراق (ضع علامة صح أمام الأوراق التي تم استلامها):</label>
+            <div id="repDocsChecklist" class="docs-checklist"></div>
           </div>
           <div class="form-group">
-            <label>الإجراءات المطلوبة المتبقية</label>
-            <input type="text" id="repReqActions">
-          </div>
-          <div class="form-group">
-            <label>أوراق جديدة تم استلامها</label>
-            <input type="text" id="repNewDocs">
-          </div>
-          <div class="form-group">
-            <label>حالة القطعة</label>
+            <label>حالة الملف بعد إجراء اليوم</label>
             <select id="repStatus" onchange="toggleStop('repStopBox', this.value)">
               <option value="جاري">جاري العمل</option>
               <option value="متوقف">متوقف</option>
@@ -303,44 +319,45 @@
           </div>
           <div class="form-group" id="repStopBox" style="display:none;">
             <label style="color:var(--danger);">سبب التوقف</label>
-            <input type="text" id="repStopReason">
+            <input type="text" id="repStopReason" placeholder="اذكر سبب التوقف">
           </div>
-          <button type="submit" class="btn btn-primary" id="repBtn">حفظ التقرير</button>
+          <button type="submit" class="btn btn-primary" id="repBtn">حفظ التقرير وتحديث الملف</button>
         </form>
       </div>
     </div>
 
+    <!-- 6. إضافة قطعة جديدة -->
     <div id="tab-add" class="section">
       <div class="form-card">
-        <h3 style="margin-top:0; color:var(--success);">➕ إضافة قطعة جديدة</h3>
+        <h3 style="margin-top:0; color:var(--success);">➕ إضافة ملف قطعة / شركة وإجراء جديد</h3>
         <form onsubmit="addPlot(event)">
           <div class="form-group">
-            <label>رقم القطعة / الاسم</label>
-            <input type="text" id="newPlotId" required>
+            <label>رقم القطعة / اسم الشركة أو المصنع</label>
+            <input type="text" id="newPlotId" required placeholder="مثال: قطعة 112 - مصنع آرت للبلاستيك">
           </div>
           <div class="form-group">
-            <label>المنطقة الصناعية</label>
-            <input type="text" id="newZone" list="zonesSuggestions" required>
+            <label>المنطقة الصناعية / المدينة</label>
+            <input type="text" id="newZone" list="zonesSuggestions" required placeholder="اختر أو اكتب المنطقة الصناعية">
           </div>
           <div class="form-group">
-            <label style="color:#b45309;">🎯 الإجراءات المطلوبة</label>
-            <textarea id="newReqActions" rows="2"></textarea>
+            <label style="color:#b45309;">🎯 اختر الإجراء المطلوب (الهيئة، الجهاز، المباني، السجل، الضرائب...)</label>
+            <select id="newProcSelect" required onchange="renderChecklist('newDocsChecklist', this.value, [])"></select>
           </div>
           <div class="form-group">
-            <label>ملخص الإجراءات السابقة</label>
-            <textarea id="newSummary" rows="2"></textarea>
+            <label>فحص المستندات المطلوبة (ضع ✅ أمام الورق الموجود، واترك الناقص بدون علامة ❌):</label>
+            <div id="newDocsChecklist" class="docs-checklist"></div>
+            <div style="display:flex; gap:8px; margin-top:10px;">
+              <input type="text" id="customDocInput" placeholder="إضافة ورقة أخرى غير موجودة بالقائمة...">
+              <button type="button" onclick="addCustomDoc('newDocsChecklist', 'customDocInput')" class="btn btn-outline" style="width:auto; padding:0 15px;">➕ إضافة ورقة</button>
+            </div>
+          </div>
+          <div class="form-group">
+            <label>ملخص الإجراءات السابقة (إن وجد)</label>
+            <textarea id="newSummary" rows="2" placeholder="مثال: تم استلام محضر الأرض"></textarea>
           </div>
           <div class="form-group">
             <label>الموظف المسؤول</label>
-            <input type="text" id="newEmployee" list="empSuggestions" required>
-          </div>
-          <div class="form-group">
-            <label>الأوراق الموجودة</label>
-            <input type="text" id="newExisting">
-          </div>
-          <div class="form-group">
-            <label>الأوراق الناقصة</label>
-            <input type="text" id="newMissing">
+            <input type="text" id="newEmployee" list="empSuggestions" required placeholder="اسم الموظف">
           </div>
           <div class="form-group">
             <label>الحالة</label>
@@ -354,7 +371,7 @@
             <label style="color:var(--danger);">سبب التوقف</label>
             <input type="text" id="newStopReason">
           </div>
-          <button type="submit" class="btn btn-success" id="addBtn">حفظ القطعة</button>
+          <button type="submit" class="btn btn-success" id="addBtn">حفظ وإضافة الملف</button>
         </form>
       </div>
     </div>
@@ -362,12 +379,18 @@
 </div>
 
 <datalist id="zonesSuggestions">
-  <option value="المنطقة الصناعية الأولى">
-  <option value="المنطقة الصناعية الثانية">
-  <option value="المنطقة الصناعية الثالثة">
-  <option value="المنطقة الصناعية الرابعة">
-  <option value="المنطقة الصناعية السادسة">
+  <option value="المنطقة الصناعية الأولى - 6 أكتوبر">
+  <option value="المنطقة الصناعية الثانية - 6 أكتوبر">
+  <option value="المنطقة الصناعية الثالثة - 6 أكتوبر">
+  <option value="المنطقة الصناعية الرابعة - 6 أكتوبر">
+  <option value="المنطقة الصناعية السادسة - 6 أكتوبر">
   <option value="منطقة المطورين الصناعية">
+  <option value="المنطقة الصناعية - العاشر من رمضان">
+  <option value="المنطقة الصناعية - السادات">
+  <option value="المنطقة الصناعية - بدر">
+  <option value="المنطقة الصناعية - العبور">
+  <option value="المنطقة الصناعية - برج العرب">
+  <option value="المنطقة الصناعية - أبو رواش">
 </datalist>
 
 <div class="modal" id="historyModal" onclick="if(event.target===this) this.style.display='none'">
@@ -383,13 +406,13 @@
 <div class="modal" id="editModal" onclick="if(event.target===this) this.style.display='none'">
   <div class="modal-content">
     <div style="display:flex; justify-content:space-between; align-items:center; border-bottom:1px solid #e2e8f0; padding-bottom:12px; margin-bottom:15px;">
-      <h3 style="margin:0; color:#b45309;">✏️ تعديل القطعة</h3>
+      <h3 style="margin:0; color:#b45309;">✏️ تعديل بيانات الملف والأوراق</h3>
       <button onclick="document.getElementById('editModal').style.display='none'" style="border:none; background:#f1f5f9; width:32px; height:32px; border-radius:50%; cursor:pointer;">✖</button>
     </div>
     <form onsubmit="saveEditedPlot(event)">
       <input type="hidden" id="editDocId">
       <div class="form-group">
-        <label>رقم القطعة</label>
+        <label>رقم القطعة / اسم الشركة</label>
         <input type="text" id="editPlotId" required>
       </div>
       <div class="form-group">
@@ -397,16 +420,16 @@
         <input type="text" id="editZone" list="zonesSuggestions" required>
       </div>
       <div class="form-group">
-        <label style="color:#b45309;">🎯 الإجراءات المطلوبة</label>
-        <textarea id="editReqActions" rows="2"></textarea>
+        <label style="color:#b45309;">🎯 الإجراء المطلوب</label>
+        <input type="text" id="editReqActions" required>
       </div>
       <div class="form-group">
-        <label>الأوراق الموجودة</label>
-        <input type="text" id="editExisting">
-      </div>
-      <div class="form-group">
-        <label>الأوراق الناقصة</label>
-        <input type="text" id="editMissing">
+        <label>فحص المستندات (✅ موجود / ❌ ناقص):</label>
+        <div id="editDocsChecklist" class="docs-checklist"></div>
+        <div style="display:flex; gap:8px; margin-top:10px;">
+          <input type="text" id="editCustomDocInput" placeholder="إضافة ورقة جديدة...">
+          <button type="button" onclick="addCustomDoc('editDocsChecklist', 'editCustomDocInput')" class="btn btn-outline" style="width:auto; padding:0 15px;">➕ إضافة</button>
+        </div>
       </div>
       <div class="form-group">
         <label>الحالة</label>
@@ -421,7 +444,7 @@
         <input type="text" id="editStopReason">
       </div>
       <div class="btn-group">
-        <button type="submit" class="btn btn-primary" id="saveEditBtn">💾 حفظ</button>
+        <button type="submit" class="btn btn-primary" id="saveEditBtn">💾 حفظ التعديلات</button>
         <button type="button" class="btn btn-danger" onclick="deletePlot()" style="width:auto; padding:0 18px;">🗑️ حذف</button>
       </div>
     </form>
@@ -433,17 +456,258 @@
   const STAFF_PASS = "staff123";
   const CLIENT_PASS = "client123";
 
+  // 🏭 الموسوعة الكاملة لإجراءات تراخيص المصانع والشركات (الهيئة، الجهاز، المباني، الضرائب، السجلات)
+  const PROCEDURE_GROUPS = {
+    "🏭 أولاً: الهيئة العامة للتنمية الصناعية (IDA)": {
+      "رخصة تشغيل بالإخطار (الهيئة)": [
+        "صورة عقد تخصيص الأرض أو عقد الإيجار موثق بالشهر العقاري",
+        "محضر استلام الأرض أو رخصة البناء",
+        "مستخرج حديث من السجل التجاري (مضاف به النشاط الصناعي)",
+        "صورة البطاقة الضريبية سارية",
+        "صورة بطاقة الرقم القومي للمالك أو الممثل القانوني",
+        "توكيل رسمي ساري لشركة آرت",
+        "رسومات هندسية معتمدة (مسقط أفقي يوضح توزيع الماكينات)",
+        "شهادة عضوية اتحاد الصناعات المصرية (الغرفة الصناعية)",
+        "إيصال سداد رسوم المعاينة والتشغيل",
+        "نموذج طلب رخصة التشغيل بالإخطار موقع ومختوم"
+      ],
+      "رخصة تشغيل مسبقة (صناعات عالية المخاطر)": [
+        "صورة عقد ملكية أو تخصيص الأرض",
+        "رخصة البناء الصناعي وشهادة صلاحية المبنى للإشغال",
+        "موافقة جهاز شؤون البيئة (دراسة تقييم الأثر البيئي)",
+        "موافقة الحماية المدنية (الدفاع المدني)",
+        "مستخرج حديث من السجل التجاري",
+        "صورة البطاقة الضريبية",
+        "توكيل رسمي لشركة آرت",
+        "كتالوجات الماكينات ووصف العملية الإنتاجية",
+        "الرسومات الهندسية المعتمدة من نقابة المهندسين"
+      ],
+      "السجل الصناعي (مؤقت / دائم / تجديد)": [
+        "صورة رخصة التشغيل السارية",
+        "مستخرج رسمي حديث من السجل التجاري",
+        "صورة البطاقة الضريبية",
+        "صورة عقد الأرض أو الإيجار",
+        "شهادة القيد في الغرفة الصناعية المختصة (اتحاد الصناعات)",
+        "ميزانية افتتاحية أو مركز مالي معتمد من محاسب قانوني",
+        "بيان بالآلات والمعدات وفواتير الشراء أو الإفراج الجمركي",
+        "برنت تأمينات اجتماعية للمنشأة والعمالة",
+        "توكيل رسمي لشركة آرت"
+      ],
+      "تعديل نشاط / إضافة منتجات / توسعة مصنع (الهيئة)": [
+        "أصل رخصة التشغيل القديمة",
+        "أصل السجل الصناعي القديم",
+        "سجل تجاري حديث معدل به النشاط أو المنتجات الجديدة",
+        "رسومات هندسية معدلة توضح التوسعات أو الماكينات الجديدة",
+        "موافقة البيئة والحماية المدنية على التعديل",
+        "توكيل رسمي لشركة آرت"
+      ],
+      "معاينة فنية / إثبات جدية / جدول زمني (الهيئة)": [
+        "صورة إخطار التخصيص ومحضر استلام الأرض",
+        "رخصة البناء أو الرسومات الهندسية",
+        "فواتير شراء الماكينات والمعدات",
+        "البرنامج الزمني للتنفيذ معتمد من استشاري",
+        "السجل التجاري والبطاقة الضريبية",
+        "توكيل رسمي لشركة آرت"
+      ],
+      "التنازل عن أرض صناعية أو نقل ملكية مصنع": [
+        "أصل عقد التخصيص ومحضر الاستلام",
+        "مخالصة مالية من جهاز المدينة / الهيئة بسداد كامل المستحقات",
+        "رخصة التشغيل والسجل الصناعي الساريين",
+        "عقد البيع أو التنازل الابتدائي",
+        "السجل التجاري والبطاقة الضريبية للمتنازل والمتنازل إليه",
+        "توكيلات رسمية من الطرفين لشركة آرت"
+      ]
+    },
+    "🏗️ ثانياً: جهاز المدينة / هيئة المجتمعات العمرانية والمباني": {
+      "استلام أرض صناعية ومحضر الاستلام (الجهاز)": [
+        "أصل إخطار التخصيص الصادر من الهيئة/الجهاز",
+        "أصل إيصالات سداد مقدم ثمن الأرض والدفعات المستحقة",
+        "صورة السجل التجاري والبطاقة الضريبية",
+        "صورة بطاقة المالك أو عقد الشركة",
+        "توكيل رسمي لشركة آرت بالاستلام والتوقيع"
+      ],
+      "استخراج رخصة بناء صناعي / تعديل رسومات": [
+        "صورة محضر استلام الأرض وإخطار التخصيص",
+        "شهادة صلاحية الموقع من الناحية التخطيطية",
+        "3 نسخ من الرسومات المعمارية والإنشائية معتمدة من مكتب استشاري",
+        "تقرير الجسات وأبحاث التربة معتمد",
+        "نوتة حسابية معتمدة",
+        "وثيقة تأمين ضد أخطار البناء (المجمعة العشرية)",
+        "صورة السجل التجاري والبطاقة الضريبية",
+        "إيصال سداد الرسوم الهندسية والفحص",
+        "توكيل رسمي لشركة آرت"
+      ],
+      "شهادة صلاحية المبنى للإشغال وتوصيل المرافق الدائمة": [
+        "صورة رخصة البناء الصادرة للمصنع",
+        "تقرير إشراف هندسي من المهندس الاستشاري بتمام التنفيذ طبقاً للرخصة",
+        "موافقة الحماية المدنية النهائية",
+        "شهادة من نقابة المهندسين",
+        "مخالصة التأمينات الاجتماعية للمقاولين والعمالة",
+        "توكيل رسمي لشركة آرت"
+      ],
+      "توصيل المرافق (كهرباء / مياه / صرف / غاز طبيعي)": [
+        "صورة رخصة البناء أو شهادة صلاحية الإشغال",
+        "صورة محضر استلام الأرض وعقد التخصيص",
+        "مقايسة الأحمال الكهربائية أو استهلاك المياه/الغاز معتمدة من استشاري",
+        "السجل التجاري والبطاقة الضريبية",
+        "صورة بطاقة المالك وتوكيل رسمي لشركة آرت"
+      ],
+      "استخراج مخالصة مالية / جدولة أقساط (الجهاز)": [
+        "صورة إخطار التخصيص ومحضر الاستلام",
+        "صورة جميع إيصالات السداد السابقة",
+        "كشف حساب حديث من الإدارة المالية بالجهاز",
+        "توكيل رسمي لشركة آرت"
+      ]
+    },
+    "🔥 ثالثاً: الحماية المدنية والبيئة والسلامة": {
+      "موافقة الحماية المدنية (الدفاع المدني)": [
+        "صورة رخصة البناء أو محضر استلام الأرض",
+        "الرسومات الهندسية لشبكة الإطفاء والإنذار معتمدة من استشاري",
+        "تقرير استشاري متخصص في أعمال الحماية المدنية",
+        "عقد توريد وتركيب معدات الإطفاء من شركة معتمدة",
+        "صورة السجل التجاري والبطاقة الضريبية",
+        "توكيل رسمي لشركة آرت"
+      ],
+      "دراسة تقييم الأثر البيئي (موافقة جهاز شؤون البيئة)": [
+        "نموذج التصنيف البيئي (أ / ب / ج) مستوفى ومختوم",
+        "وصف تفصيلي للمشروع ومراحل الإنتاج والمواد الخام",
+        "خطة الإدارة البيئية والتخلص من المخلفات والانبعاثات",
+        "صورة عقد الأرض ورخصة البناء",
+        "صورة السجل التجاري والبطاقة الضريبية",
+        "توكيل رسمي لشركة آرت"
+      ]
+    },
+    "📑 رابعاً: تأسيس الشركات، السجل التجاري، الضرائب، والتأمينات": {
+      "تأسيس شركة جديدة (استثمار / شركات)": [
+        "شهادة عدم التباس الاسم التجاري",
+        "شهادة بنكية بإيداع رأس المال (للشركات المساهمة وذات المسؤولية المحدودة)",
+        "صور بطاقات الرقم القومي أو جوازات السفر لجميع الشركاء",
+        "صورة كارنيه نقابة المحامين للمحامي مصدق العقد",
+        "توكيلات رسمية من جميع الشركاء بالتأسيس",
+        "تحديد مقر الشركة وعقد الإيجار أو الملكية"
+      ],
+      "استخراج أو تعديل السجل التجاري (إضافة نشاط / فرع / مدير)": [
+        "أصل عقد الشركة أو محضر الجمعية العامة / قرار الشركاء بالتعديل",
+        "صورة البطاقة الضريبية (أو إخطار التعديل الضريبي)",
+        "شهادة مزاولة التجارة من الغرفة التجارية",
+        "صورة عقد إيجار أو ملكية المصنع/المقر موثق",
+        "مستخرج السجل التجاري القديم (في حالة التعديل)",
+        "صور بطاقات المديرين والشركاء وتوكيل رسمي"
+      ],
+      "فتح ملف ضريبي / استخراج بطاقة ضريبية / قيمة مضافة": [
+        "أصل وصورة عقد الشركة أو السجل التجاري",
+        "أصل وصورة عقد إيجار أو ملكية المقر/المصنع مثبت التاريخ",
+        "إيصال مرافق حديث (كهرباء أو غاز) للمقر",
+        "صور بطاقات الرقم القومي للممول والشركاء",
+        "توكيل رسمي عام ضرائب لشركة آرت"
+      ],
+      "فتح ملف منشأة بالتأمينات الاجتماعية وتأمين العمالة": [
+        "نموذج استمارة (2) تأمينات اجتماعية",
+        "صورة السجل التجاري والبطاقة الضريبية",
+        "صورة عقد الإيجار أو التمليك ورخصة التشغيل/البناء",
+        "استمارات (1) س1 لكل عامل وصور بطاقاتهم ومؤهلاتهم",
+        "توكيل رسمي بالتعامل مع التأمينات الاجتماعية"
+      ]
+    }
+  };
+
+  // دمج كل الإجراءات في قاموس مسطح لسهولة البحث السريع عن أوراق أي إجراء
+  const FLAT_PROCEDURES = {};
+  Object.keys(PROCEDURE_GROUPS).forEach(function(group) {
+    Object.keys(PROCEDURE_GROUPS[group]).forEach(function(proc) {
+      FLAT_PROCEDURES[proc] = PROCEDURE_GROUPS[group][proc];
+    });
+  });
+
   const PROJECT_ID = "art-company-fabc2";
   const HOST = "firestore.googleapis." + "com";
   const BASE_URL = "https://" + HOST + "/v1/projects/" + PROJECT_ID + "/databases/(default)/documents/plots";
   let allPlots = [];
   let currentRole = localStorage.getItem("art_role") || null;
 
+  function initProceduresDropdowns() {
+    const selects = ['newProcSelect', 'cliProcSelect'];
+    selects.forEach(function(id) {
+      const el = document.getElementById(id);
+      if (!el) return;
+      let html = '<option value="">-- اختر نوع الإجراء المطلوب (الهيئة / الجهاز / الضرائب / السجلات) --</option>';
+      Object.keys(PROCEDURE_GROUPS).forEach(function(groupName) {
+        html += '<optgroup label="' + groupName + '">';
+        Object.keys(PROCEDURE_GROUPS[groupName]).forEach(function(procName) {
+          html += '<option value="' + procName + '">' + procName + '</option>';
+        });
+        html += '</optgroup>';
+      });
+      el.innerHTML = html;
+    });
+  }
+
+  function renderChecklist(containerId, procName, existingArray) {
+    const box = document.getElementById(containerId);
+    if (!procName || !FLAT_PROCEDURES[procName]) {
+      box.innerHTML = '<small style="color:var(--muted);">اختر الإجراء أولاً لتظهر قائمة الأوراق الرسمية المطلوبة له...</small>';
+      return;
+    }
+
+    const baseDocs = FLAT_PROCEDURES[procName];
+    const allDocs = Array.from(new Set(baseDocs.concat(existingArray || [])));
+
+    box.innerHTML = allDocs.map(function(docName) {
+      const isChecked = (existingArray || []).indexOf(docName) !== -1;
+      return buildCheckItemHtml(docName, isChecked);
+    }).join('');
+  }
+
+  function buildCheckItemHtml(docName, isChecked) {
+    return '<label class="doc-check-item ' + (isChecked ? 'checked' : '') + '">' +
+      '<input type="checkbox" value="' + docName.replace(/"/g, '&quot;') + '" ' + (isChecked ? 'checked' : '') + ' onchange="toggleCheckStyle(this)">' +
+      '<span>' + docName + '</span>' +
+      '<span class="doc-status-pill ' + (isChecked ? 'pill-ok' : 'pill-no') + '">' + (isChecked ? '✅ موجود' : '❌ ناقص') + '</span>' +
+      '</label>';
+  }
+
+  function toggleCheckStyle(checkbox) {
+    const label = checkbox.parentElement;
+    const pill = label.querySelector('.doc-status-pill');
+    if (checkbox.checked) {
+      label.classList.add('checked');
+      pill.className = 'doc-status-pill pill-ok';
+      pill.innerText = '✅ موجود';
+    } else {
+      label.classList.remove('checked');
+      pill.className = 'doc-status-pill pill-no';
+      pill.innerText = '❌ ناقص';
+    }
+  }
+
+  function addCustomDoc(containerId, inputId) {
+    const inp = document.getElementById(inputId);
+    const val = inp.value.trim();
+    if (!val) return;
+    const box = document.getElementById(containerId);
+    if (box.querySelector('small')) box.innerHTML = '';
+    box.insertAdjacentHTML('beforeend', buildCheckItemHtml(val, true));
+    inp.value = '';
+  }
+
+  function getDocsFromChecklist(containerId) {
+    const box = document.getElementById(containerId);
+    const checkboxes = box.querySelectorAll('input[type="checkbox"]');
+    const existing = [];
+    const missing = [];
+    checkboxes.forEach(function(cb) {
+      if (cb.checked) existing.push(cb.value);
+      else missing.push(cb.value);
+    });
+    return { existing: existing, missing: missing };
+  }
+
   function toggleStop(boxId, val) {
     document.getElementById(boxId).style.display = (val === 'متوقف') ? 'block' : 'none';
   }
 
   function checkAuth() {
+    initProceduresDropdowns();
     document.getElementById("loginScreen").style.display = "none";
     document.getElementById("mainApp").style.display = "none";
     document.getElementById("clientApp").style.display = "none";
@@ -469,13 +733,10 @@
     const pass = document.getElementById("passwordInput").value.trim();
     const errorBox = document.getElementById("loginError");
 
-    if (pass === ADMIN_PASS) {
-      currentRole = "admin";
-    } else if (pass === STAFF_PASS) {
-      currentRole = "staff";
-    } else if (pass === CLIENT_PASS) {
-      currentRole = "client";
-    } else {
+    if (pass === ADMIN_PASS) currentRole = "admin";
+    else if (pass === STAFF_PASS) currentRole = "staff";
+    else if (pass === CLIENT_PASS) currentRole = "client";
+    else {
       errorBox.style.display = "block";
       return;
     }
@@ -502,14 +763,16 @@
       const cliName = document.getElementById("cliName").value.trim();
       const cliPhone = document.getElementById("cliPhone").value.trim();
       const plotNum = document.getElementById("cliPlotId").value.trim();
+      const procName = document.getElementById("cliProcSelect").value;
+      const docs = getDocsFromChecklist('cliDocsBox');
       const docId = "plot_" + Date.now();
 
       const newObj = {
         plotId: plotNum + " - " + cliName,
         zone: document.getElementById("cliZone").value.trim(),
-        reqActions: document.getElementById("cliReqActions").value.trim(),
-        existingDocs: document.getElementById("cliExisting").value.trim(),
-        missingDocs: "قيد المراجعة",
+        reqActions: procName,
+        existingDocs: docs.existing.join("، "),
+        missingDocs: docs.missing.join("، "),
         status: "جاري",
         stopReason: "",
         stopDate: "",
@@ -517,7 +780,7 @@
         history: [{
           date: new Date().toLocaleString('ar-EG'),
           employee: "عميل: " + cliName + " (" + cliPhone + ")",
-          action: "تم إرسال الطلب عبر بوابة عملاء شركة آرت"
+          action: "طلب " + procName + " عبر بوابة العملاء (موجود: " + docs.existing.length + " / ناقص: " + docs.missing.length + ")"
         }]
       };
 
@@ -537,6 +800,7 @@
     document.getElementById("clientSuccessCard").style.display = "none";
     const form = document.querySelector("#clientFormCard form");
     if (form) form.reset();
+    document.getElementById("cliDocsBox").innerHTML = '<small style="color:var(--muted);">اختر الإجراء أولاً لتظهر قائمة الأوراق المطلوبة له...</small>';
   }
 
   function switchTab(tab, btn) {
@@ -605,7 +869,7 @@
     }
 
     banner.style.display = "block";
-    badge.innerText = overdue.length + " قطعة";
+    badge.innerText = overdue.length + " ملف";
     list.innerHTML = overdue.map(function(p) {
       const days = getStopDays(p);
       const emp = p.history.length > 0 ? p.history[p.history.length - 1].employee : "غير محدد";
@@ -639,7 +903,7 @@
     zones.forEach(function(z) { zFilter.innerHTML += '<option value="' + z + '">' + z + '</option>'; });
 
     const sel = document.getElementById('repPlotSelect');
-    sel.innerHTML = '<option value="">-- اختاري القطعة --</option>';
+    sel.innerHTML = '<option value="">-- اختاري الملف / القطعة --</option>';
     allPlots.forEach(function(p) { sel.innerHTML += '<option value="' + p.id + '">' + p.plotId + '</option>'; });
 
     const emps = getAllUniqueEmployees();
@@ -653,10 +917,31 @@
     });
   }
 
-  function fillCurrentReqActions() {
+  function loadPlotForDailyReport() {
     const docId = document.getElementById('repPlotSelect').value;
+    const group = document.getElementById('repDocsGroup');
+    const box = document.getElementById('repDocsChecklist');
     const plot = allPlots.find(function(p) { return p.id === docId; });
-    document.getElementById('repReqActions').value = plot ? (plot.reqActions || "") : "";
+
+    if (!plot) {
+      group.style.display = "none";
+      return;
+    }
+
+    const existingArr = plot.existingDocs ? plot.existingDocs.split("،").map(function(s) { return s.trim(); }).filter(Boolean) : [];
+    const missingArr = plot.missingDocs ? plot.missingDocs.split("،").map(function(s) { return s.trim(); }).filter(Boolean) : [];
+    const combined = Array.from(new Set(existingArr.concat(missingArr)));
+
+    if (combined.length === 0) {
+      group.style.display = "none";
+      return;
+    }
+
+    group.style.display = "block";
+    box.innerHTML = combined.map(function(docName) {
+      const isChecked = existingArr.indexOf(docName) !== -1;
+      return buildCheckItemHtml(docName, isChecked);
+    }).join('');
   }
 
   function getEmployeesList(history) {
@@ -676,246 +961,4 @@
 
     let html = '';
     emps.forEach(function(emp) {
-      const empPlots = allPlots.filter(function(p) { return p.history.some(function(h) { return h.employee && h.employee.trim() === emp; }); });
-      const done = empPlots.filter(function(p) { return p.status === 'منتهي'; });
-      const active = empPlots.filter(function(p) { return p.status === 'جاري'; });
-      const stopped = empPlots.filter(function(p) { return p.status === 'متوقف'; });
-
-      html += '<div class="emp-card"><div class="emp-header"><div><h3 style="margin:0; color:var(--primary);">👤 ' + emp + '</h3></div>';
-      html += '<div style="display:flex; gap:8px;"><span class="badge bg-done">منتهي: ' + done.length + '</span><span class="badge bg-active">جاري: ' + active.length + '</span><span class="badge bg-stopped">متوقف: ' + stopped.length + '</span></div></div>';
-      html += '<div class="emp-tasks-grid">';
-
-      html += '<div class="task-col" style="border-top:4px solid #16a34a;"><h4 style="color:#16a34a;">✅ اللي خلصه (' + done.length + ')</h4>';
-      done.forEach(function(p) { html += '<div class="task-item"><b>' + p.plotId + '</b> (' + p.zone + ')</div>'; });
-      html += '</div>';
-
-      html += '<div class="task-col" style="border-top:4px solid #2563eb;"><h4 style="color:#2563eb;">⚡ اللي لسه (' + active.length + ')</h4>';
-      active.forEach(function(p) {
-        const last = p.history[p.history.length - 1];
-        html += '<div class="task-item"><b>' + p.plotId + '</b><br><small>' + (last ? last.action : '') + '</small></div>';
-      });
-      html += '</div>';
-
-      html += '<div class="task-col" style="border-top:4px solid #dc2626; background:#fef2f2;"><h4 style="color:#dc2626;">⚠️ متوقف عنده (' + stopped.length + ')</h4>';
-      stopped.forEach(function(p) {
-        const days = getStopDays(p);
-        html += '<div class="task-item"><b>' + p.plotId + '</b> (متوقف ' + days + ' يوم)<br><small style="color:#dc2626;">السبب: ' + (p.stopReason || '-') + '</small></div>';
-      });
-      html += '</div></div></div>';
-    });
-    container.innerHTML = html;
-  }
-
-  function renderPlots() {
-    const list = document.getElementById('plotsList');
-    const search = document.getElementById('searchInput').value.toLowerCase();
-    const zVal = document.getElementById('zoneFilter').value;
-    const sVal = document.getElementById('statusFilter').value;
-    const isAdmin = (currentRole === "admin");
-    list.innerHTML = '';
-
-    const filtered = allPlots.filter(function(p) {
-      const mSearch = p.plotId.toLowerCase().indexOf(search) !== -1;
-      const mZone = (zVal === 'all' || p.zone === zVal);
-      const mStat = (sVal === 'all' || p.status === sVal);
-      return mSearch && mZone && mStat;
-    });
-
-    if (filtered.length === 0) {
-      list.innerHTML = '<div class="form-card" style="grid-column:1/-1; text-align:center;">لا توجد قطع مطابقة.</div>';
-      return;
-    }
-
-    filtered.forEach(function(p) {
-      const days = getStopDays(p);
-      const bClass = p.status === 'متوقف' ? 'bg-stopped' : (p.status === 'منتهي' ? 'bg-done' : 'bg-active');
-      const stopHtml = p.status === 'متوقف' ? '<div class="stop-alert">⚠️ متوقفة منذ <b>' + days + ' يوم</b> - السبب: ' + p.stopReason + '</div>' : '';
-      const lastAct = p.history.length > 0 ? p.history[p.history.length - 1].action : "-";
-      const emps = getEmployeesList(p.history).map(function(e) { return '<span class="emp-tag">👤 ' + e + '</span>'; }).join('');
-      const editBtn = isAdmin ? '<button class="btn btn-warning" onclick="openEditModal(\'' + p.id + '\')" style="flex:1;">✏️ تعديل</button>' : '';
-      const cTag = p.isClientRequest === "true" ? '<span class="client-tag">🤝 طلب عميل</span>' : '';
-
-      list.innerHTML += '<div class="plot-card"><div><div class="plot-header"><div><h3 class="plot-title">' + p.plotId + '</h3><span class="zone-tag">🏭 ' + p.zone + '</span>' + cTag + '</div><span class="badge ' + bClass + '">' + p.status + '</span></div>' +
-        (p.reqActions ? '<div class="req-box"><b>🎯 المطلوب:</b> ' + p.reqActions + '</div>' : '') +
-        '<div class="summary-box"><b>📌 آخر إجراء:</b> ' + lastAct + '</div>' +
-        '<div class="info-row">✅ <b>الموجود:</b> ' + (p.existingDocs || '-') + '</div>' +
-        '<div class="info-row" style="color:var(--danger);">❌ <b>الناقص:</b> ' + (p.missingDocs || 'مكتمل') + '</div>' +
-        '<div class="emp-tags">' + emps + '</div>' + stopHtml + '</div>' +
-        '<div class="btn-group"><button class="btn btn-outline" onclick="showHistory(\'' + p.id + '\')" style="flex:2;">📜 السجل (' + p.history.length + ')</button>' + editBtn + '</div></div>';
-    });
-  }
-
-  function renderZonesView() {
-    const container = document.getElementById('zonesContainer');
-    const zones = Array.from(new Set(allPlots.map(function(p) { return p.zone; })));
-    let html = '';
-    zones.forEach(function(z) {
-      const zp = allPlots.filter(function(p) { return p.zone === z; });
-      html += '<div class="form-card" style="max-width:100%; margin-bottom:15px;"><h3>🏭 ' + z + ' (' + zp.length + ' قطعة)</h3>';
-      zp.forEach(function(p) { html += '<div style="padding:8px; border-bottom:1px solid #eee;"><b>' + p.plotId + '</b> - الحالة: ' + p.status + '</div>'; });
-      html += '</div>';
-    });
-    container.innerHTML = html || '<div class="form-card">لا توجد مناطق.</div>';
-  }
-
-  function renderReportsTable() {
-    const tbody = document.getElementById('reportTableBody');
-    const zones = Array.from(new Set(allPlots.map(function(p) { return p.zone; })));
-    let html = '';
-    zones.forEach(function(z) {
-      const zp = allPlots.filter(function(p) { return p.zone === z; });
-      const act = zp.filter(function(p) { return p.status === 'جاري'; }).length;
-      const stp = zp.filter(function(p) { return p.status === 'متوقف'; }).length;
-      const don = zp.filter(function(p) { return p.status === 'منتهي'; }).length;
-      const rate = zp.length > 0 ? Math.round((don / zp.length) * 100) : 0;
-      html += '<tr><td><b>' + z + '</b></td><td>' + zp.length + '</td><td>' + act + '</td><td>' + stp + '</td><td>' + don + '</td><td>' + rate + '%</td></tr>';
-    });
-    tbody.innerHTML = html;
-  }
-
-  function exportToExcel() {
-    const headers = ["رقم القطعة", "المنطقة", "الحالة", "المطلوب", "أيام التوقف", "السبب", "الموجود", "الناقص"];
-    const rows = allPlots.map(function(p) {
-      return [p.plotId, p.zone, p.status, p.reqActions, getStopDays(p), p.stopReason, p.existingDocs, p.missingDocs].join(",");
-    });
-    const blob = new Blob(["\uFEFF" + headers.join(",") + "\n" + rows.join("\n")], { type: "text/csv;charset=utf-8;" });
-    const a = document.createElement("a");
-    a.href = URL.createObjectURL(blob);
-    a.download = "تقرير_القطع.csv";
-    a.click();
-  }
-
-  function exportEmployeesExcel() {
-    exportToExcel();
-  }
-
-  function openEditModal(docId) {
-    const p = allPlots.find(function(item) { return item.id === docId; });
-    if (!p) return;
-    document.getElementById('editDocId').value = p.id;
-    document.getElementById('editPlotId').value = p.plotId;
-    document.getElementById('editZone').value = p.zone;
-    document.getElementById('editReqActions').value = p.reqActions || "";
-    document.getElementById('editExisting').value = p.existingDocs;
-    document.getElementById('editMissing').value = p.missingDocs;
-    document.getElementById('editStatus').value = p.status;
-    document.getElementById('editStopReason').value = p.stopReason;
-    toggleStop('editStopBox', p.status);
-    document.getElementById('editModal').style.display = 'flex';
-  }
-
-  async function saveEditedPlot(e) {
-    e.preventDefault();
-    const docId = document.getElementById('editDocId').value;
-    const p = allPlots.find(function(item) { return item.id === docId; });
-    if (!p) return;
-    const newStat = document.getElementById('editStatus').value;
-    if (newStat === 'متوقف' && p.status !== 'متوقف') p.stopDate = new Date().toISOString();
-    if (newStat !== 'متوقف') p.stopDate = "";
-    p.plotId = document.getElementById('editPlotId').value.trim();
-    p.zone = document.getElementById('editZone').value.trim();
-    p.reqActions = document.getElementById('editReqActions').value.trim();
-    p.existingDocs = document.getElementById('editExisting').value.trim();
-    p.missingDocs = document.getElementById('editMissing').value.trim();
-    p.status = newStat;
-    p.stopReason = newStat === 'متوقف' ? document.getElementById('editStopReason').value.trim() : "";
-    await saveToFirestore(docId, p);
-    alert("تم التعديل بنجاح!");
-    document.getElementById('editModal').style.display = 'none';
-    loadPlots();
-  }
-
-  async function deletePlot() {
-    const docId = document.getElementById('editDocId').value;
-    if (!confirm("تأكيد الحذف؟")) return;
-    await fetch(BASE_URL + "/" + docId, { method: 'DELETE' });
-    document.getElementById('editModal').style.display = 'none';
-    loadPlots();
-  }
-
-  async function saveToFirestore(docId, obj) {
-    const body = {
-      fields: {
-        plotId: { stringValue: obj.plotId },
-        zone: { stringValue: obj.zone },
-        reqActions: { stringValue: obj.reqActions || "" },
-        existingDocs: { stringValue: obj.existingDocs },
-        missingDocs: { stringValue: obj.missingDocs },
-        status: { stringValue: obj.status },
-        stopReason: { stringValue: obj.stopReason },
-        stopDate: { stringValue: obj.stopDate },
-        isClientRequest: { stringValue: obj.isClientRequest || "false" },
-        historyJson: { stringValue: JSON.stringify(obj.history) }
-      }
-    };
-    await fetch(BASE_URL + "/" + docId, {
-      method: 'PATCH',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify(body)
-    });
-  }
-
-  async function addPlot(e) {
-    e.preventDefault();
-    const status = document.getElementById('newStatus').value;
-    const emp = document.getElementById('newEmployee').value.trim();
-    const sum = document.getElementById('newSummary').value.trim() || "إضافة ملف جديد";
-    const docId = "plot_" + Date.now();
-    const newObj = {
-      plotId: document.getElementById('newPlotId').value.trim(),
-      zone: document.getElementById('newZone').value.trim(),
-      reqActions: document.getElementById('newReqActions').value.trim(),
-      existingDocs: document.getElementById('newExisting').value.trim(),
-      missingDocs: document.getElementById('newMissing').value.trim(),
-      status: status,
-      stopReason: status === 'متوقف' ? document.getElementById('newStopReason').value.trim() : "",
-      stopDate: status === 'متوقف' ? new Date().toISOString() : "",
-      isClientRequest: "false",
-      history: [{ date: new Date().toLocaleString('ar-EG'), employee: emp, action: sum }]
-    };
-    await saveToFirestore(docId, newObj);
-    alert("تمت الإضافة بنجاح!");
-    e.target.reset();
-    loadPlots();
-  }
-
-  async function submitReport(e) {
-    e.preventDefault();
-    const docId = document.getElementById('repPlotSelect').value;
-    const p = allPlots.find(function(item) { return item.id === docId; });
-    if (!p) return;
-    const emp = document.getElementById('repEmployee').value.trim();
-    const act = document.getElementById('repAction').value.trim();
-    const newDocs = document.getElementById('repNewDocs').value.trim();
-    const status = document.getElementById('repStatus').value;
-    if (newDocs) {
-      p.existingDocs = p.existingDocs ? p.existingDocs + "، " + newDocs : newDocs;
-      p.missingDocs = p.missingDocs.replace(newDocs, "").trim();
-    }
-    if (status === 'متوقف' && p.status !== 'متوقف') p.stopDate = new Date().toISOString();
-    if (status !== 'متوقف') p.stopDate = "";
-    p.reqActions = document.getElementById('repReqActions').value.trim();
-    p.status = status;
-    p.stopReason = status === 'متوقف' ? document.getElementById('repStopReason').value.trim() : "";
-    p.history.push({ date: new Date().toLocaleString('ar-EG'), employee: emp, action: act });
-    await saveToFirestore(docId, p);
-    alert("تم حفظ التقرير!");
-    e.target.reset();
-    loadPlots();
-  }
-
-  function showHistory(docId) {
-    const p = allPlots.find(function(item) { return item.id === docId; });
-    document.getElementById('modalTitle').innerText = "سجل: " + p.plotId;
-    let html = "";
-    p.history.forEach(function(h, i) {
-      html += '<div class="timeline-item"><b>' + (i + 1) + '. ' + h.employee + '</b> (' + h.date + ')<br>' + h.action + '</div>';
-    });
-    document.getElementById('modalBody').innerHTML = html;
-    document.getElementById('historyModal').style.display = 'flex';
-  }
-
-  checkAuth();
-</script>
-</body>
-</html>
+      const empPlots = allPlots.filter(function(p) { return p.history.some(function(h) { return
