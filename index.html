@@ -25,13 +25,13 @@
     .stat-card { background: #fff; padding: 18px; border-radius: 14px; border-right: 5px solid #1e3a8a; box-shadow: 0 2px 6px rgba(0,0,0,0.05); }
     .stat-num { font-size: 26px; font-weight: 800; margin-top: 5px; }
     .nav-tabs { display: flex; flex-wrap: wrap; gap: 8px; background: #fff; padding: 10px; border-radius: 14px; margin-bottom: 20px; }
-    .tab-btn { flex: 1; min-width: 110px; padding: 11px; border: none; background: transparent; border-radius: 10px; font-weight: 700; cursor: pointer; font-size: 13px; color: #64748b; }
+    .tab-btn { flex: 1; min-width: 105px; padding: 11px 8px; border: none; background: transparent; border-radius: 10px; font-weight: 700; cursor: pointer; font-size: 13px; color: #64748b; }
     .tab-btn.active { background: #1e3a8a; color: white; }
     .section { display: none; }
     .section.active { display: block; }
     .filter-bar { display: grid; grid-template-columns: 2fr 1fr 1fr; gap: 12px; background: #fff; padding: 15px; border-radius: 14px; margin-bottom: 20px; }
     @media (max-width: 768px) { .filter-bar { grid-template-columns: 1fr; } }
-    input[type="text"], input[type="password"], select, textarea { width: 100%; padding: 11px; border: 1px solid #cbd5e1; border-radius: 10px; font-size: 14px; background: #f8fafc; }
+    input[type="text"], input[type="password"], input[type="date"], select, textarea { width: 100%; padding: 11px; border: 1px solid #cbd5e1; border-radius: 10px; font-size: 14px; background: #f8fafc; }
     .plots-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(340px, 1fr)); gap: 18px; }
     .plot-card { background: #fff; border-radius: 16px; padding: 20px; border: 1px solid #e2e8f0; display: flex; flex-direction: column; justify-content: space-between; }
     .badge { padding: 4px 12px; border-radius: 20px; font-size: 12px; font-weight: 700; color: white; }
@@ -147,6 +147,7 @@
       <button class="tab-btn" onclick="openTab('reports', this)">📈 تقارير</button>
       <button class="tab-btn" onclick="openTab('daily', this)">📝 تقرير يومي</button>
       <button class="tab-btn admin-only" onclick="openTab('add', this)">➕ إضافة ملف</button>
+      <button class="tab-btn admin-only" onclick="openTab('procs', this)">⚙️ إدارة الإجراءات</button>
     </div>
 
     <div id="tab-plots" class="section active">
@@ -190,6 +191,7 @@
       <div class="form-card">
         <h3 style="margin-top:0; color:#1e3a8a;">📝 تسجيل تقرير يومي وتحديث الأوراق</h3>
         <form id="dailyForm">
+          <div class="form-group"><label>📅 التاريخ</label><input type="date" id="repDate" required></div>
           <div class="form-group"><label>اسم الموظف</label><input type="text" id="repEmp" list="empList" required></div>
           <div class="form-group"><label>اختر الملف</label><select id="repPlot" required onchange="loadDailyChecklist()"></select></div>
           <div class="form-group"><label>الإجراء الذي تم اليوم</label><textarea id="repAct" rows="2" required></textarea></div>
@@ -235,6 +237,27 @@
           <div class="form-group" id="newStopWrap" style="display:none;"><label style="color:#dc2626;">سبب التوقف</label><input type="text" id="newStop"></div>
           <button type="submit" class="btn btn-success" id="addBtn">حفظ الملف</button>
         </form>
+      </div>
+    </div>
+
+    <div id="tab-procs" class="section">
+      <div class="form-card" style="margin-bottom:20px;">
+        <h3 style="margin-top:0; color:#1e3a8a;">⚙️ إضافة إجراء جديد وأوراقه المطلوبة للنظام</h3>
+        <form id="customProcForm">
+          <div class="form-group">
+            <label>اسم الإجراء الجديد</label>
+            <input type="text" id="cpName" required placeholder="مثال: استخراج شهادة استيراد / تعديل عقد تخصيص">
+          </div>
+          <div class="form-group">
+            <label>الأوراق المطلوبة لهذا الإجراء (اكتب كل ورقة وبينهم فاصلة ، )</label>
+            <textarea id="cpDocs" rows="3" required placeholder="مثال: صورة السجل التجاري ، البطاقة الضريبية ، عقد التخصيص ، توكيل رسمي لشركة آرت"></textarea>
+          </div>
+          <button type="submit" class="btn btn-primary" id="cpSaveBtn">💾 حفظ الإجراء في النظام</button>
+        </form>
+      </div>
+      <div class="form-card">
+        <h3 style="margin-top:0; color:#334155;">📋 الإجراءات المخصصة المضافة بواسطتك</h3>
+        <div id="customProcsList"></div>
       </div>
     </div>
   </div>
@@ -293,7 +316,7 @@
 </div>
 
 <script>
-const PROCS = {
+const DEFAULT_PROCS = {
   "🏭 الهيئة العامة للتنمية الصناعية (IDA)": {
     "رخصة تشغيل بالإخطار (الهيئة)": ["عقد تخصيص أو إيجار موثق", "محضر استلام الأرض أو رخصة البناء", "سجل تجاري حديث", "بطاقة ضريبية سارية", "بطاقة الرقم القومي للمالك", "توكيل رسمي لشركة آرت", "رسومات هندسية معتمدة (توزيع ماكينات)", "شهادة عضوية اتحاد الصناعات", "إيصال سداد رسوم المعاينة والتشغيل", "نموذج طلب رخصة التشغيل موقع"],
     "رخصة تشغيل مسبقة (عالية المخاطر)": ["عقد الأرض", "رخصة البناء وشهادة صلاحية الإشغال", "موافقة جهاز شؤون البيئة", "موافقة الحماية المدنية", "سجل تجاري حديث", "بطاقة ضريبية", "توكيل رسمي لشركة آرت", "كتالوجات الماكينات والعملية الإنتاجية", "رسومات هندسية معتمدة"],
@@ -321,25 +344,90 @@ const PROCS = {
   }
 };
 
-const FLAT_PROCS = {};
-Object.keys(PROCS).forEach(g => Object.keys(PROCS[g]).forEach(p => FLAT_PROCS[p] = PROCS[g][p]));
+let FLAT_PROCS = {};
+let customProcsData = [];
 
 const PID = "art-company-fabc2";
-const DB_URL = "https://firestore.googleapis." + "com/v1/projects/" + PID + "/databases/(default)/documents/plots";
+const BASE_HOST = "https://firestore.googleapis." + "com/v1/projects/" + PID + "/databases/(default)/documents";
+const DB_URL = BASE_HOST + "/plots";
+const PROCS_URL = BASE_HOST + "/custom_procs";
+
 let plotsData = [];
 let role = sessionStorage.getItem("art_user_role") || "";
 
-function init() {
+function setTodayDate() {
+  const dInp = document.getElementById("repDate");
+  if (dInp) dInp.value = new Date().toISOString().split("T")[0];
+}
+
+function rebuildProcsDropdowns() {
+  FLAT_PROCS = {};
+  Object.keys(DEFAULT_PROCS).forEach(g => Object.keys(DEFAULT_PROCS[g]).forEach(p => FLAT_PROCS[p] = DEFAULT_PROCS[g][p]));
+  customProcsData.forEach(cp => FLAT_PROCS[cp.name] = cp.docs);
+
   const s1 = document.getElementById("newProcSelect");
   const s2 = document.getElementById("cliProcSelect");
   let optHtml = '<option value="">-- اختر نوع الإجراء المطلوب --</option>';
-  Object.keys(PROCS).forEach(g => {
+
+  if (customProcsData.length > 0) {
+    optHtml += '<optgroup label="⭐ إجراءات مخصصة (شركة آرت)">';
+    customProcsData.forEach(cp => optHtml += '<option value="' + cp.name + '">' + cp.name + '</option>');
+    optHtml += '</optgroup>';
+  }
+
+  Object.keys(DEFAULT_PROCS).forEach(g => {
     optHtml += '<optgroup label="' + g + '">';
-    Object.keys(PROCS[g]).forEach(p => optHtml += '<option value="' + p + '">' + p + '</option>');
+    Object.keys(DEFAULT_PROCS[g]).forEach(p => optHtml += '<option value="' + p + '">' + p + '</option>');
     optHtml += '</optgroup>';
   });
-  s1.innerHTML = optHtml;
-  s2.innerHTML = optHtml;
+
+  if (s1) s1.innerHTML = optHtml;
+  if (s2) s2.innerHTML = optHtml;
+  renderCustomProcsList();
+}
+
+function renderCustomProcsList() {
+  const box = document.getElementById("customProcsList");
+  if (!box) return;
+  if (customProcsData.length === 0) {
+    box.innerHTML = '<small style="color:#64748b;">لم تقومي بإضافة إجراءات مخصصة بعد.</small>';
+    return;
+  }
+  box.innerHTML = customProcsData.map(cp =>
+    '<div style="border:1px solid #e2e8f0; padding:12px; border-radius:10px; margin-bottom:10px; background:#f8fafc; display:flex; justify-content:space-between; align-items:center; gap:10px;">' +
+    '<div><b>' + cp.name + '</b><br><small style="color:#475569;">الأوراق: ' + cp.docs.join(" ، ") + '</small></div>' +
+    '<button onclick="deleteCustomProc(\'' + cp.id + '\')" class="btn btn-danger" style="width:auto; padding:6px 12px;">🗑️</button></div>'
+  ).join("");
+}
+
+async function fetchCustomProcs() {
+  try {
+    const res = await fetch(PROCS_URL);
+    const data = await res.json();
+    customProcsData = [];
+    if (data.documents) {
+      data.documents.forEach(doc => {
+        const f = doc.fields;
+        customProcsData.push({
+          id: doc.name.split("/").pop(),
+          name: f.name ? f.name.stringValue : "",
+          docs: JSON.parse(f.docsJson ? f.docsJson.stringValue : "[]")
+        });
+      });
+    }
+  } catch (e) { console.error(e); }
+  rebuildProcsDropdowns();
+}
+
+async function deleteCustomProc(id) {
+  if (!confirm("حذف هذا الإجراء المخصص؟")) return;
+  await fetch(PROCS_URL + "/" + id, { method: "DELETE" });
+  fetchCustomProcs();
+}
+
+function init() {
+  setTodayDate();
+  rebuildProcsDropdowns();
 
   document.getElementById("loginForm").onsubmit = function(e) {
     e.preventDefault();
@@ -351,6 +439,24 @@ function init() {
     sessionStorage.setItem("art_user_role", role);
     document.getElementById("loginError").style.display = "none";
     applyRole();
+  };
+
+  document.getElementById("customProcForm").onsubmit = async function(e) {
+    e.preventDefault();
+    const btn = document.getElementById("cpSaveBtn");
+    btn.disabled = true; btn.innerText = "جاري الحفظ...";
+    const name = document.getElementById("cpName").value.trim();
+    const docsArr = document.getElementById("cpDocs").value.split(/[,،\n]/).map(s => s.trim()).filter(Boolean);
+    const id = "proc_" + Date.now();
+    await fetch(PROCS_URL + "/" + id, {
+      method: "PATCH",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ fields: { name: { stringValue: name }, docsJson: { stringValue: JSON.stringify(docsArr) } } })
+    });
+    btn.disabled = false; btn.innerText = "💾 حفظ الإجراء في النظام";
+    alert("تم حفظ الإجراء وأوراقه بنجاح!");
+    e.target.reset();
+    fetchCustomProcs();
   };
 
   document.getElementById("clientForm").onsubmit = async function(e) {
@@ -371,7 +477,7 @@ function init() {
       stopReason: "",
       stopDate: "",
       isClientRequest: "true",
-      history: [{ date: new Date().toLocaleString("ar-EG"), employee: "عميل: " + cName + " (" + cPhone + ")", action: "طلب " + proc + " من بوابة العملاء" }]
+      history: [{ date: new Date().toLocaleDateString("ar-EG"), employee: "عميل: " + cName + " (" + cPhone + ")", action: "طلب " + proc + " من بوابة العملاء" }]
     };
     await saveDoc("plot_" + Date.now(), obj);
     btn.disabled = false; btn.innerText = "📤 إرسال الطلب لشركة آرت";
@@ -396,7 +502,7 @@ function init() {
       stopReason: st === "متوقف" ? document.getElementById("newStop").value.trim() : "",
       stopDate: st === "متوقف" ? new Date().toISOString() : "",
       isClientRequest: "false",
-      history: [{ date: new Date().toLocaleString("ar-EG"), employee: emp, action: sum }]
+      history: [{ date: new Date().toLocaleDateString("ar-EG"), employee: emp, action: sum }]
     };
     await saveDoc("plot_" + Date.now(), obj);
     alert("تم حفظ الملف بنجاح!");
@@ -410,6 +516,7 @@ function init() {
     const id = document.getElementById("repPlot").value;
     const p = plotsData.find(x => x.id === id);
     if (!p) return;
+    const repDateVal = document.getElementById("repDate").value || new Date().toISOString().split("T")[0];
     const emp = document.getElementById("repEmp").value.trim();
     const act = document.getElementById("repAct").value.trim();
     const st = document.getElementById("repStat").value;
@@ -422,10 +529,11 @@ function init() {
     if (st !== "متوقف") p.stopDate = "";
     p.status = st;
     p.stopReason = st === "متوقف" ? document.getElementById("repStop").value.trim() : "";
-    p.history.push({ date: new Date().toLocaleString("ar-EG"), employee: emp, action: act });
+    p.history.push({ date: repDateVal, employee: emp, action: act });
     await saveDoc(id, p);
-    alert("تم حفظ التقرير وتحديث الملف!");
+    alert("تم حفظ التقرير بتاريخ " + repDateVal + " وتحديث الملف!");
     e.target.reset();
+    setTodayDate();
     document.getElementById("repDocsBoxWrap").style.display = "none";
     fetchPlots();
   };
@@ -459,6 +567,7 @@ function applyRole() {
   document.getElementById("loginScreen").style.display = "none";
   document.getElementById("mainApp").style.display = "none";
   document.getElementById("clientApp").style.display = "none";
+  fetchCustomProcs();
   if (role === "admin" || role === "staff") {
     document.getElementById("mainApp").style.display = "block";
     document.getElementById("roleBadge").innerText = role === "admin" ? "👑 مدير النظام" : "👤 موظف";
@@ -554,9 +663,7 @@ async function fetchPlots() {
       });
     }
     updateUI();
-  } catch (err) {
-    console.error(err);
-  }
+  } catch (err) { console.error(err); }
 }
 
 function stopDays(p) {
@@ -615,11 +722,12 @@ function renderPlots() {
   const list = plotsData.filter(p => (p.plotId.toLowerCase().includes(q) || p.reqActions.toLowerCase().includes(q)) && (z === "all" || p.zone === z) && (s === "all" || p.status === s));
   document.getElementById("plotsList").innerHTML = list.map(p => {
     const bc = p.status === "متوقف" ? "bg-stopped" : (p.status === "منتهي" ? "bg-done" : "bg-active");
-    const last = p.history.length ? p.history[p.history.length - 1].action : "-";
+    const last = p.history.length ? p.history[p.history.length - 1] : null;
+    const lastTxt = last ? (last.action + " <small style='color:#64748b;'>(" + last.date + ")</small>") : "-";
     const editBtn = role === "admin" ? '<button class="btn btn-warning" onclick="openEdit(\'' + p.id + '\')" style="flex:1;">✏️ فحص/تعديل</button>' : '';
     return '<div class="plot-card"><div><div style="display:flex; justify-content:space-between; border-bottom:1px solid #eee; padding-bottom:10px; margin-bottom:10px;"><div><b>' + p.plotId + '</b><br><small style="color:#1e40af;">🏭 ' + p.zone + '</small></div><span class="badge ' + bc + '">' + p.status + '</span></div>' +
       '<div style="background:#fffbeb; padding:8px; border-radius:8px; font-size:13px; margin-bottom:8px;"><b>🎯 الإجراء:</b> ' + p.reqActions + '</div>' +
-      '<div style="font-size:13px; margin-bottom:6px;"><b>📌 آخر حركة:</b> ' + last + '</div>' +
+      '<div style="font-size:13px; margin-bottom:6px;"><b>📌 آخر حركة:</b> ' + lastTxt + '</div>' +
       '<div style="font-size:13px; margin-bottom:6px;">✅ <b>الموجود:</b> ' + (p.existingDocs || '-') + '</div>' +
       '<div style="font-size:13px; color:#dc2626;">❌ <b>الناقص:</b> ' + (p.missingDocs || 'مكتمل') + '</div>' +
       (p.status === "متوقف" ? '<div style="background:#fef2f2; color:#dc2626; padding:8px; border-radius:8px; font-size:12.5px; margin-top:8px;">⚠️ متوقف منذ ' + stopDays(p) + ' يوم: ' + p.stopReason + '</div>' : '') +
@@ -691,41 +799,16 @@ async function deleteItem() {
 function openHist(id) {
   const p = plotsData.find(x => x.id === id);
   document.getElementById("histTitle").innerText = "سجل: " + p.plotId;
-  document.getElementById("histBody").innerHTML = p.history.map((h, i) => '<div style="border-right:3px solid #1e3a8a; padding-right:10px; margin-bottom:12px;"><b>' + (i + 1) + '. ' + h.employee + '</b> (' + h.date + ')<br>' + h.action + '</div>').join("");
+  document.getElementById("histBody").innerHTML = p.history.map((h, i) => '<div style="border-right:3px solid #1e3a8a; padding-right:10px; margin-bottom:12px;"><b>' + (i + 1) + '. ' + h.employee + '</b> <span style="color:#64748b; font-size:12px;">[' + h.date + ']</span><br>' + h.action + '</div>').join("");
   document.getElementById("histModal").style.display = "flex";
 }
 
 async function saveDoc(id, obj) {
-  await fetch(DB_URL + "/" + id, {
-    method: "PATCH",
-    headers: { "Content-Type": "application/json" },
-    body: JSON.stringify({
-      fields: {
-        plotId: { stringValue: obj.plotId },
-        zone: { stringValue: obj.zone },
-        reqActions: { stringValue: obj.reqActions || "" },
-        existingDocs: { stringValue: obj.existingDocs || "" },
-        missingDocs: { stringValue: obj.missingDocs || "" },
-        status: { stringValue: obj.status },
-        stopReason: { stringValue: obj.stopReason || "" },
-        stopDate: { stringValue: obj.stopDate || "" },
-        isClientRequest: { stringValue: obj.isClientRequest || "false" },
-        historyJson: { stringValue: JSON.stringify(obj.history) }
-      }
-    })
-  });
-}
-
-function exportCSV() {
-  const rows = [["رقم القطعة", "المنطقة", "الإجراء", "الحالة", "الموجود", "الناقص"]].concat(plotsData.map(p => [p.plotId, p.zone, p.reqActions, p.status, p.existingDocs, p.missingDocs]));
-  const csv = "\uFEFF" + rows.map(r => r.map(v => '"' + String(v || "").replace(/"/g, '""') + '"').join(",")).join("\n");
-  const a = document.createElement("a");
-  a.href = URL.createObjectURL(new Blob([csv], { type: "text/csv;charset=utf-8;" }));
-  a.download = "تقرير_شركة_آرت.csv";
-  a.click();
-}
-
-init();
-</script>
-</body>
-</html>
+  const f = {};
+  f.plotId = { stringValue: obj.plotId || "" };
+  f.zone = { stringValue: obj.zone || "" };
+  f.reqActions = { stringValue: obj.reqActions || "" };
+  f.existingDocs = { stringValue: obj.existingDocs || "" };
+  f.missingDocs = { stringValue: obj.missingDocs || "" };
+  f.status = { stringValue: obj.status || "جاري" };
+  f.stopReason = { stringValue
