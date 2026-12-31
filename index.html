@@ -318,29 +318,29 @@
 <script>
 const DEFAULT_PROCS = {
   "🏭 الهيئة العامة للتنمية الصناعية (IDA)": {
-    "رخصة تشغيل بالإخطار (الهيئة)": ["عقد تخصيص أو إيجار موثق", "محضر استلام الأرض أو رخصة البناء", "سجل تجاري حديث", "بطاقة ضريبية سارية", "بطاقة الرقم القومي للمالك", "توكيل رسمي لشركة آرت", "رسومات هندسية معتمدة (توزيع ماكينات)", "شهادة عضوية اتحاد الصناعات", "إيصال سداد رسوم المعاينة والتشغيل", "نموذج طلب رخصة التشغيل موقع"],
-    "رخصة تشغيل مسبقة (عالية المخاطر)": ["عقد الأرض", "رخصة البناء وشهادة صلاحية الإشغال", "موافقة جهاز شؤون البيئة", "موافقة الحماية المدنية", "سجل تجاري حديث", "بطاقة ضريبية", "توكيل رسمي لشركة آرت", "كتالوجات الماكينات والعملية الإنتاجية", "رسومات هندسية معتمدة"],
-    "السجل الصناعي (مؤقت / دائم / تجديد)": ["رخصة التشغيل السارية", "مستخرج سجل تجاري حديث", "بطاقة ضريبية", "عقد الأرض أو الإيجار", "شهادة القيد بالغرفة الصناعية", "ميزانية أو مركز مالي معتمد", "بيان الآلات وفواتير الشراء", "برنت تأمينات اجتماعية", "توكيل رسمي لشركة آرت"],
-    "تعديل نشاط / إضافة منتجات / توسعة مصنع": ["أصل رخصة التشغيل القديمة", "أصل السجل الصناعي القديم", "سجل تجاري معدل بالنشاط الجديد", "رسومات هندسية معدلة", "موافقة البيئة والحماية المدنية", "توكيل رسمي لشركة آرت"],
-    "معاينة فنية / إثبات جدية / جدول زمني": ["إخطار التخصيص ومحضر الاستلام", "رخصة البناء", "فواتير شراء الماكينات", "جدول زمني معتمد من استشاري", "سجل تجاري وبطاقة ضريبية", "توكيل رسمي لشركة آرت"],
-    "التنازل عن أرض صناعية أو نقل ملكية": ["أصل عقد التخصيص ومحضر الاستلام", "مخالصة مالية من الجهاز/الهيئة", "رخصة التشغيل والسجل الصناعي", "عقد التنازل الابتدائي", "سجل تجاري وبطاقة ضريبية للطرفين", "توكيلات رسمية من الطرفين"]
+    "رخصة تشغيل بالإخطار (الهيئة)": ["عقد تخصيص أو إيجار موثق", "محضر استلام الأرض أو رخصة البناء", "سجل تجاري حديث", "بطاقة ضريبية سارية", "بطاقة الرقم القومي للمالك", "توكيل رسمي لشركة آرت", "رسومات هندسية معتمدة", "شهادة عضوية اتحاد الصناعات", "إيصال سداد رسوم المعاينة", "نموذج طلب رخصة التشغيل"],
+    "رخصة تشغيل مسبقة (عالية المخاطر)": ["عقد الأرض", "رخصة البناء وصلاحية الإشغال", "موافقة جهاز شؤون البيئة", "موافقة الحماية المدنية", "سجل تجاري حديث", "بطاقة ضريبية", "توكيل رسمي لشركة آرت", "كتالوجات الماكينات", "رسومات هندسية معتمدة"],
+    "السجل الصناعي (مؤقت / دائم / تجديد)": ["رخصة التشغيل السارية", "مستخرج سجل تجاري حديث", "بطاقة ضريبية", "عقد الأرض أو الإيجار", "شهادة الغرفة الصناعية", "ميزانية معتمدة", "بيان الآلات والفواتير", "برنت تأمينات اجتماعية", "توكيل رسمي لشركة آرت"],
+    "تعديل نشاط / إضافة منتجات / توسعة": ["أصل رخصة التشغيل", "أصل السجل الصناعي", "سجل تجاري معدل", "رسومات هندسية معدلة", "موافقة البيئة والحماية", "توكيل رسمي لشركة آرت"],
+    "معاينة فنية / إثبات جدية": ["إخطار التخصيص ومحضر الاستلام", "رخصة البناء", "فواتير الماكينات", "جدول زمني معتمد", "سجل تجاري وبطاقة ضريبية", "توكيل رسمي لشركة آرت"],
+    "التنازل عن أرض صناعية أو نقل ملكية": ["أصل عقد التخصيص", "مخالصة مالية", "رخصة التشغيل والسجل", "عقد التنازل الابتدائي", "سجل وبطاقة للطرفين", "توكيلات رسمية من الطرفين"]
   },
   "🏗️ جهاز المدينة والمباني والمرافق": {
-    "استلام أرض صناعية ومحضر الاستلام": ["أصل إخطار التخصيص", "إيصالات سداد مقدم الأرض", "سجل تجاري وبطاقة ضريبية", "بطاقة المالك أو عقد الشركة", "توكيل رسمي لشركة آرت"],
-    "رخصة بناء صناعي / تعديل رسومات": ["محضر استلام الأرض وإخطار التخصيص", "شهادة صلاحية الموقع التخطيطية", "3 نسخ رسومات معمارية وإنشائية معتمدة", "تقرير الجسات وأبحاث التربة", "نوتة حسابية معتمدة", "وثيقة تأمين المجمعة العشرية", "سجل تجاري وبطاقة ضريبية", "إيصال سداد الرسوم الهندسية", "توكيل رسمي لشركة آرت"],
-    "شهادة صلاحية المبنى للإشغال": ["رخصة البناء الصادرة للمصنع", "تقرير إشراف هندسي بتمام التنفيذ", "موافقة الحماية المدنية النهائية", "شهادة من نقابة المهندسين", "مخالصة التأمينات الاجتماعية للمقاولين", "توكيل رسمي لشركة آرت"],
-    "توصيل المرافق (كهرباء / مياه / صرف / غاز)": ["رخصة البناء أو شهادة الإشغال", "محضر استلام الأرض وعقد التخصيص", "مقايسة الأحمال الكهربائية/المياه معتمدة", "سجل تجاري وبطاقة ضريبية", "توكيل رسمي لشركة آرت"],
-    "مخالصة مالية / جدولة أقساط بالجهاز": ["إخطار التخصيص ومحضر الاستلام", "جميع إيصالات السداد السابقة", "كشف حساب حديث من الجهاز", "توكيل رسمي لشركة آرت"]
+    "استلام أرض صناعية ومحضر الاستلام": ["أصل إخطار التخصيص", "إيصالات سداد المقدم", "سجل تجاري وبطاقة ضريبية", "بطاقة المالك أو عقد الشركة", "توكيل رسمي لشركة آرت"],
+    "رخصة بناء صناعي / تعديل رسومات": ["محضر الاستلام وإخطار التخصيص", "شهادة صلاحية الموقع", "3 نسخ رسومات معتمدة", "تقرير الجسات والتربة", "نوتة حسابية معتمدة", "وثيقة تأمين المجمعة العشرية", "سجل تجاري وبطاقة ضريبية", "إيصال سداد الرسوم", "توكيل رسمي لشركة آرت"],
+    "شهادة صلاحية المبنى للإشغال": ["رخصة البناء", "تقرير إشراف هندسي", "موافقة الحماية المدنية", "شهادة نقابة المهندسين", "مخالصة التأمينات الاجتماعية", "توكيل رسمي لشركة آرت"],
+    "توصيل المرافق (كهرباء / مياه / صرف / غاز)": ["رخصة البناء أو شهادة الإشغال", "محضر الاستلام وعقد التخصيص", "مقايسة الأحمال معتمدة", "سجل تجاري وبطاقة ضريبية", "توكيل رسمي لشركة آرت"],
+    "مخالصة مالية / جدولة أقساط بالجهاز": ["إخطار التخصيص", "جميع إيصالات السداد", "كشف حساب من الجهاز", "توكيل رسمي لشركة آرت"]
   },
   "🔥 الحماية المدنية والبيئة": {
-    "موافقة الحماية المدنية (الدفاع المدني)": ["رخصة البناء أو محضر الاستلام", "رسومات شبكة الإطفاء والإنذار معتمدة", "تقرير استشاري حماية مدنية", "عقد توريد وتركيب معدات الإطفاء", "سجل تجاري وبطاقة ضريبية", "توكيل رسمي لشركة آرت"],
-    "دراسة تقييم الأثر البيئي (موافقة البيئة)": ["نموذج التصنيف البيئي مستوفى", "وصف المشروع ومراحل الإنتاج", "خطة الإدارة البيئية والمخلفات", "عقد الأرض ورخصة البناء", "سجل تجاري وبطاقة ضريبية", "توكيل رسمي لشركة آرت"]
+    "موافقة الحماية المدنية (الدفاع المدني)": ["رخصة البناء أو الاستلام", "رسومات شبكة الإطفاء", "تقرير استشاري حماية مدنية", "عقد توريد معدات الإطفاء", "سجل تجاري وبطاقة ضريبية", "توكيل رسمي لشركة آرت"],
+    "دراسة تقييم الأثر البيئي (البيئة)": ["نموذج التصنيف البيئي", "وصف المشروع والإنتاج", "خطة الإدارة البيئية", "عقد الأرض ورخصة البناء", "سجل تجاري وبطاقة ضريبية", "توكيل رسمي لشركة آرت"]
   },
   "📑 الشركات، السجل التجاري، الضرائب، والتأمينات": {
-    "تأسيس شركة جديدة": ["شهادة عدم التباس الاسم", "شهادة بنكية بإيداع رأس المال", "صور بطاقات الرقم القومي للشركاء", "كارنيه نقابة المحامين لمصدق العقد", "توكيلات رسمية بالتأسيس", "عقد إيجار أو ملكية مقر الشركة"],
-    "استخراج أو تعديل السجل التجاري": ["عقد الشركة أو محضر الجمعية بالتعديل", "البطاقة الضريبية", "شهادة مزاولة من الغرفة التجارية", "عقد إيجار أو ملكية المقر موثق", "مستخرج السجل القديم", "توكيل رسمي لشركة آرت"],
-    "فتح ملف ضريبي / بطاقة ضريبية / قيمة مضافة": ["عقد الشركة أو السجل التجاري", "عقد إيجار أو ملكية المقر مثبت التاريخ", "إيصال مرافق حديث للمقر", "بطاقات الرقم القومي للشركاء", "توكيل عام ضرائب لشركة آرت"],
-    "فتح ملف منشأة بالتأمينات الاجتماعية": ["استمارة (2) تأمينات اجتماعية", "السجل التجاري والبطاقة الضريبية", "عقد المقر ورخصة التشغيل/البناء", "استمارات (1) س1 للعمالة وصور بطاقاتهم", "توكيل رسمي للتأمينات"]
+    "تأسيس شركة جديدة": ["شهادة عدم التباس الاسم", "شهادة إيداع بنكية", "بطاقات الرقم القومي للشركاء", "كارنيه نقابة المحامين", "توكيلات رسمية بالتأسيس", "عقد مقر الشركة"],
+    "استخراج أو تعديل السجل التجاري": ["عقد الشركة أو محضر الجمعية", "البطاقة الضريبية", "شهادة الغرفة التجارية", "عقد المقر موثق", "مستخرج السجل القديم", "توكيل رسمي لشركة آرت"],
+    "فتح ملف ضريبي / بطاقة ضريبية": ["عقد الشركة أو السجل", "عقد المقر مثبت التاريخ", "إيصال مرافق حديث", "بطاقات الشركاء", "توكيل عام ضرائب"],
+    "فتح ملف منشأة بالتأمينات الاجتماعية": ["استمارة (2) تأمينات", "السجل التجاري والبطاقة", "عقد المقر والرخصة", "استمارات (1) س1 للعمالة", "توكيل رسمي للتأمينات"]
   }
 };
 
@@ -393,11 +393,13 @@ function renderCustomProcsList() {
     box.innerHTML = '<small style="color:#64748b;">لم تقومي بإضافة إجراءات مخصصة بعد.</small>';
     return;
   }
-  box.innerHTML = customProcsData.map(cp =>
-    '<div style="border:1px solid #e2e8f0; padding:12px; border-radius:10px; margin-bottom:10px; background:#f8fafc; display:flex; justify-content:space-between; align-items:center; gap:10px;">' +
-    '<div><b>' + cp.name + '</b><br><small style="color:#475569;">الأوراق: ' + cp.docs.join(" ، ") + '</small></div>' +
-    '<button onclick="deleteCustomProc(\'' + cp.id + '\')" class="btn btn-danger" style="width:auto; padding:6px 12px;">🗑️</button></div>'
-  ).join("");
+  let h = '';
+  customProcsData.forEach(cp => {
+    h += '<div style="border:1px solid #e2e8f0; padding:12px; border-radius:10px; margin-bottom:10px; background:#f8fafc; display:flex; justify-content:space-between; align-items:center; gap:10px;">';
+    h += '<div><b>' + cp.name + '</b><br><small style="color:#475569;">الأوراق: ' + cp.docs.join(" ، ") + '</small></div>';
+    h += '<button onclick="deleteCustomProc(\'' + cp.id + '\')" class="btn btn-danger" style="width:auto; padding:6px 12px;">🗑️</button></div>';
+  });
+  box.innerHTML = h;
 }
 
 async function fetchCustomProcs() {
@@ -448,10 +450,11 @@ function init() {
     const name = document.getElementById("cpName").value.trim();
     const docsArr = document.getElementById("cpDocs").value.split(/[,،\n]/).map(s => s.trim()).filter(Boolean);
     const id = "proc_" + Date.now();
+    const payload = { fields: { name: { stringValue: name }, docsJson: { stringValue: JSON.stringify(docsArr) } } };
     await fetch(PROCS_URL + "/" + id, {
       method: "PATCH",
       headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ fields: { name: { stringValue: name }, docsJson: { stringValue: JSON.stringify(docsArr) } } })
+      body: JSON.stringify(payload)
     });
     btn.disabled = false; btn.innerText = "💾 حفظ الإجراء في النظام";
     alert("تم حفظ الإجراء وأوراقه بنجاح!");
@@ -603,10 +606,11 @@ function buildChecklist(boxId, proc, okArr) {
 }
 
 function makeCheckRow(name, isOk) {
-  return '<label class="doc-check-item ' + (isOk ? 'checked' : '') + '">' +
-    '<input type="checkbox" value="' + name.replace(/"/g, '&quot;') + '" ' + (isOk ? 'checked' : '') + ' onchange="onCheckChange(this)">' +
-    '<span>' + name + '</span>' +
-    '<span class="doc-pill ' + (isOk ? 'pill-ok' : 'pill-no') + '">' + (isOk ? '✅ موجود' : '❌ ناقص') + '</span></label>';
+  let s = '<label class="doc-check-item ' + (isOk ? 'checked' : '') + '">';
+  s += '<input type="checkbox" value="' + name.replace(/"/g, '&quot;') + '" ' + (isOk ? 'checked' : '') + ' onchange="onCheckChange(this)">';
+  s += '<span>' + name + '</span>';
+  s += '<span class="doc-pill ' + (isOk ? 'pill-ok' : 'pill-no') + '">' + (isOk ? '✅ موجود' : '❌ ناقص') + '</span></label>';
+  return s;
 }
 
 function onCheckChange(cb) {
@@ -720,55 +724,76 @@ function renderPlots() {
   const z = document.getElementById("zoneFilter").value;
   const s = document.getElementById("statusFilter").value;
   const list = plotsData.filter(p => (p.plotId.toLowerCase().includes(q) || p.reqActions.toLowerCase().includes(q)) && (z === "all" || p.zone === z) && (s === "all" || p.status === s));
-  document.getElementById("plotsList").innerHTML = list.map(p => {
+  
+  let html = '';
+  list.forEach(p => {
     const bc = p.status === "متوقف" ? "bg-stopped" : (p.status === "منتهي" ? "bg-done" : "bg-active");
     const last = p.history.length ? p.history[p.history.length - 1] : null;
     const lastTxt = last ? (last.action + " <small style='color:#64748b;'>(" + last.date + ")</small>") : "-";
     const editBtn = role === "admin" ? '<button class="btn btn-warning" onclick="openEdit(\'' + p.id + '\')" style="flex:1;">✏️ فحص/تعديل</button>' : '';
-    return '<div class="plot-card"><div><div style="display:flex; justify-content:space-between; border-bottom:1px solid #eee; padding-bottom:10px; margin-bottom:10px;"><div><b>' + p.plotId + '</b><br><small style="color:#1e40af;">🏭 ' + p.zone + '</small></div><span class="badge ' + bc + '">' + p.status + '</span></div>' +
-      '<div style="background:#fffbeb; padding:8px; border-radius:8px; font-size:13px; margin-bottom:8px;"><b>🎯 الإجراء:</b> ' + p.reqActions + '</div>' +
-      '<div style="font-size:13px; margin-bottom:6px;"><b>📌 آخر حركة:</b> ' + lastTxt + '</div>' +
-      '<div style="font-size:13px; margin-bottom:6px;">✅ <b>الموجود:</b> ' + (p.existingDocs || '-') + '</div>' +
-      '<div style="font-size:13px; color:#dc2626;">❌ <b>الناقص:</b> ' + (p.missingDocs || 'مكتمل') + '</div>' +
-      (p.status === "متوقف" ? '<div style="background:#fef2f2; color:#dc2626; padding:8px; border-radius:8px; font-size:12.5px; margin-top:8px;">⚠️ متوقف منذ ' + stopDays(p) + ' يوم: ' + p.stopReason + '</div>' : '') +
-      '</div><div style="display:flex; gap:8px; margin-top:12px;"><button class="btn btn-outline" onclick="openHist(\'' + p.id + '\')" style="flex:1;">📜 السجل (' + p.history.length + ')</button>' + editBtn + '</div></div>';
-  }).join("");
+    
+    html += '<div class="plot-card"><div>';
+    html += '<div style="display:flex; justify-content:space-between; border-bottom:1px solid #eee; padding-bottom:10px; margin-bottom:10px;">';
+    html += '<div><b>' + p.plotId + '</b><br><small style="color:#1e40af;">🏭 ' + p.zone + '</small></div>';
+    html += '<span class="badge ' + bc + '">' + p.status + '</span></div>';
+    html += '<div style="background:#fffbeb; padding:8px; border-radius:8px; font-size:13px; margin-bottom:8px;"><b>🎯 الإجراء:</b> ' + p.reqActions + '</div>';
+    html += '<div style="font-size:13px; margin-bottom:6px;"><b>📌 آخر حركة:</b> ' + lastTxt + '</div>';
+    html += '<div style="font-size:13px; margin-bottom:6px;">✅ <b>الموجود:</b> ' + (p.existingDocs || '-') + '</div>';
+    html += '<div style="font-size:13px; color:#dc2626;">❌ <b>الناقص:</b> ' + (p.missingDocs || 'مكتمل') + '</div>';
+    if (p.status === "متوقف") {
+      html += '<div style="background:#fef2f2; color:#dc2626; padding:8px; border-radius:8px; font-size:12.5px; margin-top:8px;">⚠️ متوقف منذ ' + stopDays(p) + ' يوم: ' + p.stopReason + '</div>';
+    }
+    html += '</div><div style="display:flex; gap:8px; margin-top:12px;">';
+    html += '<button class="btn btn-outline" onclick="openHist(\'' + p.id + '\')" style="flex:1;">📜 السجل (' + p.history.length + ')</button>' + editBtn + '</div></div>';
+  });
+  document.getElementById("plotsList").innerHTML = html;
 }
 
 function renderEmployees() {
   const sel = document.getElementById("empFilter").value;
   let emps = Array.from(new Set(plotsData.flatMap(p => p.history.map(h => h.employee)).filter(e => e && !e.startsWith("عميل:"))));
   if (sel !== "all") emps = emps.filter(e => e === sel);
-  document.getElementById("empContainer").innerHTML = emps.map(emp => {
+  
+  let html = '';
+  emps.forEach(emp => {
     const ep = plotsData.filter(p => p.history.some(h => h.employee === emp));
     const d = ep.filter(p => p.status === "منتهي");
     const a = ep.filter(p => p.status === "جاري");
     const s = ep.filter(p => p.status === "متوقف");
-    return '<div class="emp-card"><h3 style="margin:0; color:#1e3a8a;">👤 ' + emp + '</h3><div class="emp-tasks-grid">' +
-      '<div class="task-col"><h4 style="color:#16a34a; margin:0 0 8px;">✅ منتهي (' + d.length + ')</h4>' + d.map(p => '<div>• ' + p.plotId + '</div>').join("") + '</div>' +
-      '<div class="task-col"><h4 style="color:#2563eb; margin:0 0 8px;">⚡ جاري (' + a.length + ')</h4>' + a.map(p => '<div>• ' + p.plotId + '</div>').join("") + '</div>' +
-      '<div class="task-col" style="background:#fef2f2;"><h4 style="color:#dc2626; margin:0 0 8px;">⚠️ متوقف (' + s.length + ')</h4>' + s.map(p => '<div>• ' + p.plotId + ' (' + stopDays(p) + ' يوم)</div>').join("") + '</div>' +
-      '</div></div>';
-  }).join("");
+    
+    html += '<div class="emp-card"><h3 style="margin:0; color:#1e3a8a;">👤 ' + emp + '</h3><div class="emp-tasks-grid">';
+    html += '<div class="task-col"><h4 style="color:#16a34a; margin:0 0 8px;">✅ منتهي (' + d.length + ')</h4>' + d.map(p => '<div>• ' + p.plotId + '</div>').join("") + '</div>';
+    html += '<div class="task-col"><h4 style="color:#2563eb; margin:0 0 8px;">⚡ جاري (' + a.length + ')</h4>' + a.map(p => '<div>• ' + p.plotId + '</div>').join("") + '</div>';
+    html += '<div class="task-col" style="background:#fef2f2;"><h4 style="color:#dc2626; margin:0 0 8px;">⚠️ متوقف (' + s.length + ')</h4>' + s.map(p => '<div>• ' + p.plotId + ' (' + stopDays(p) + ' يوم)</div>').join("") + '</div>';
+    html += '</div></div>';
+  });
+  document.getElementById("empContainer").innerHTML = html;
 }
 
 function renderZones() {
   const zones = Array.from(new Set(plotsData.map(p => p.zone)));
-  document.getElementById("zonesContainer").innerHTML = zones.map(z => {
+  let html = '';
+  zones.forEach(z => {
     const zp = plotsData.filter(p => p.zone === z);
-    return '<div class="form-card" style="max-width:100%; margin-bottom:15px;"><h3>🏭 ' + z + ' (' + zp.length + ')</h3>' + zp.map(p => '<div style="padding:6px 0; border-bottom:1px solid #eee;"><b>' + p.plotId + '</b> - ' + p.reqActions + ' (' + p.status + ')</div>').join("") + '</div>';
-  }).join("");
+    html += '<div class="form-card" style="max-width:100%; margin-bottom:15px;"><h3>🏭 ' + z + ' (' + zp.length + ')</h3>';
+    html += zp.map(p => '<div style="padding:6px 0; border-bottom:1px solid #eee;"><b>' + p.plotId + '</b> - ' + p.reqActions + ' (' + p.status + ')</div>').join("");
+    html += '</div>';
+  });
+  document.getElementById("zonesContainer").innerHTML = html;
 }
 
 function renderReports() {
   const zones = Array.from(new Set(plotsData.map(p => p.zone)));
-  document.getElementById("repTableBody").innerHTML = zones.map(z => {
+  let html = '';
+  zones.forEach(z => {
     const zp = plotsData.filter(p => p.zone === z);
     const a = zp.filter(p => p.status === "جاري").length;
     const s = zp.filter(p => p.status === "متوقف").length;
     const d = zp.filter(p => p.status === "منتهي").length;
-    return '<tr><td><b>' + z + '</b></td><td>' + zp.length + '</td><td>' + a + '</td><td>' + s + '</td><td>' + d + '</td><td>' + Math.round((d / zp.length) * 100) + '%</td></tr>';
-  }).join("");
+    const pct = zp.length ? Math.round((d / zp.length) * 100) : 0;
+    html += '<tr><td><b>' + z + '</b></td><td>' + zp.length + '</td><td>' + a + '</td><td>' + s + '</td><td>' + d + '</td><td>' + pct + '%</td></tr>';
+  });
+  document.getElementById("repTableBody").innerHTML = html;
 }
 
 function openEdit(id) {
@@ -799,7 +824,13 @@ async function deleteItem() {
 function openHist(id) {
   const p = plotsData.find(x => x.id === id);
   document.getElementById("histTitle").innerText = "سجل: " + p.plotId;
-  document.getElementById("histBody").innerHTML = p.history.map((h, i) => '<div style="border-right:3px solid #1e3a8a; padding-right:10px; margin-bottom:12px;"><b>' + (i + 1) + '. ' + h.employee + '</b> <span style="color:#64748b; font-size:12px;">[' + h.date + ']</span><br>' + h.action + '</div>').join("");
+  let hHtml = '';
+  p.history.forEach((h, i) => {
+    hHtml += '<div style="border-right:3px solid #1e3a8a; padding-right:10px; margin-bottom:12px;">';
+    hHtml += '<b>' + (i + 1) + '. ' + h.employee + '</b> ';
+    hHtml += '<span style="color:#64748b; font-size:12px;">[' + h.date + ']</span><br>' + h.action + '</div>';
+  });
+  document.getElementById("histBody").innerHTML = hHtml;
   document.getElementById("histModal").style.display = "flex";
 }
 
@@ -807,8 +838,4 @@ async function saveDoc(id, obj) {
   const f = {};
   f.plotId = { stringValue: obj.plotId || "" };
   f.zone = { stringValue: obj.zone || "" };
-  f.reqActions = { stringValue: obj.reqActions || "" };
-  f.existingDocs = { stringValue: obj.existingDocs || "" };
-  f.missingDocs = { stringValue: obj.missingDocs || "" };
-  f.status = { stringValue: obj.status || "جاري" };
-  f.stopReason = { stringValue
+  f.reqActions = { string
