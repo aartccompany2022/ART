@@ -450,11 +450,13 @@ function init() {
     const name = document.getElementById("cpName").value.trim();
     const docsArr = document.getElementById("cpDocs").value.split(/[,،\n]/).map(s => s.trim()).filter(Boolean);
     const id = "proc_" + Date.now();
-    const payload = { fields: { name: { stringValue: name }, docsJson: { stringValue: JSON.stringify(docsArr) } } };
+    const f = {};
+    f.name = { stringValue: name };
+    f.docsJson = { stringValue: JSON.stringify(docsArr) };
     await fetch(PROCS_URL + "/" + id, {
       method: "PATCH",
       headers: { "Content-Type": "application/json" },
-      body: JSON.stringify(payload)
+      body: JSON.stringify({ fields: f })
     });
     btn.disabled = false; btn.innerText = "💾 حفظ الإجراء في النظام";
     alert("تم حفظ الإجراء وأوراقه بنجاح!");
@@ -839,3 +841,4 @@ async function saveDoc(id, obj) {
   f.plotId = { stringValue: obj.plotId || "" };
   f.zone = { stringValue: obj.zone || "" };
   f.reqActions = { stringValue: obj.reqActions || "" };
+  f.existingDocs = { stringValue: obj
